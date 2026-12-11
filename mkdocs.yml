@@ -92,6 +92,9 @@ nav:
       - 目標文字列の部分列カウント: techniques/subsequence-counting.md
   - コンテスト振り返り:
       - ABC483 C — Second Choice Election: contests/ABC483-C.md
+      - ABC487 B — D/vided by 2: contests/ABC487-B.md
+      - ABC487 C — Melonpan: contests/ABC487-C.md
+      - ABC487 E — D//v//sible: contests/ABC487-E.md
       - C — Move One Card: contests/C-Move-One-Card.md
       - paiza S082 — タイルの敷き詰め: contests/paiza-S082.md
       - paiza B178 — 温度分布マップ: contests/paiza-B178.md

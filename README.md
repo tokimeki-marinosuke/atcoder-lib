@@ -81,6 +81,9 @@ AtCoderで学んだアルゴリズムや、解けなかった問題から得た�
 |資料|学んだこと|
 |---|---|
 |[ABC483 C — Second Choice Election](contests/ABC483-C.md)|上位2候補、票の差分更新、全体でO(N+M)となる根拠|
+|[ABC487 B — D/vided by 2](contests/ABC487-B.md)|等比数列、終了判定と更新順、愚直解との比較|
+|[ABC487 C — Melonpan](contests/ABC487-C.md)|食べたマス数の偶奇、座標で訪問済みを管理できる条件|
+|[ABC487 E — D//v//sible](contests/ABC487-E.md)|余りの周期、倍数の個数からK番目を求める二分探索|
 |[C — Move One Card](contests/C-Move-One-Card.md)|最初・最後の不一致fir/finと、区間全体の左右1つずれの判定|
 |[paiza S082 — タイルの敷き詰め](contests/paiza-S082.md)|市松模様の二部グラフ・増加道・反復Hopcroft–Karp|
 |[paiza B178 — 温度分布マップ](contests/paiza-B178.md)|同時更新シミュレーションから多始点BFSへ・0℃と番兵の区別|
