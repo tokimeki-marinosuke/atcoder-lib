@@ -64,7 +64,7 @@
 |困りごと・問題文の言葉|最初に試すこと → 考え方の名前|読む資料|
 |---|---|---|
 |毎回、配列の中を探している|存在だけか、個数や位置も必要かを分ける → set・dict・逆引き|[連想配列・集合](techniques/hash-maps-and-sets.md)|
-|ある値以上・以下、予算内で何個までか知りたい|順序や判定が単調かを確認する → ソート・二分探索・累積和との組み合わせ|[ソート](algorithms/sorting.md)・[二分探索](learning-notes/02_binary_search.md)・[ABC231 Cの個数取得](contests/ABC231-C.md)|
+|ある値以上・以下、予算内で何個までか知りたい|順序や判定が単調かを確認する → ソート・二分探索・累積和との組み合わせ|[ソート](algorithms/sorting.md)・[二分探索](learning-notes/02_binary_search.md)・[ABC231 Cの個数取得](contests/ABC231-C.md)・[ABC487 Eの個数からK番目を探す二分探索](contests/ABC487-E.md#kth-value)|
 |1位を除外した後の最大値を毎回探している|元の1位と2位を保持する → 上位2要素|[最大値と2番目の最大値](techniques/top-two-values.md)|
 |一部の候補だけ変わるのに全員を再計算している|基準状態を持ち、変更先だけ見る条件を確認する → 差分更新・復元|[差分更新](techniques/partial-updates.md)・[ABC483 C](contests/ABC483-C.md)|
 |同点のときに答えが変わる|優先条件を順番に並べる → タプル比較・同点処理|[同点処理](techniques/tie-breaking.md)|
@@ -80,7 +80,7 @@
 |最短何回で到達できる？ 実際の道順も欲しい|全移動が1ならBFS。初回発見時の親を記録する → 最短距離・経路復元|[基礎の追跡](learning-notes/05_graph.md)・[経路復元](algorithms/dfs-bfs-patterns.md#path)|
 |全部のグループ・島を数えたい|未訪問の頂点から探索を始めた回数を数える → 連結成分|[連結成分](algorithms/dfs-bfs-patterns.md#components)|
 |複数の火元や店から最も近い距離を知りたい|全始点を同時に距離0にする → 複数始点BFS|[複数始点BFS](algorithms/dfs-bfs-patterns.md#multi-source)・[温度分布の確定時刻](contests/paiza-B178.md)|
-|位置以外に鍵・向き・残り回数も管理したい|同じ位置でも未来の行動が違えば別頂点 → 状態BFS|[状態の設計](algorithms/dfs-bfs-modeling.md)・[鍵付きの実装](algorithms/dfs-bfs-states.md#key-state)|
+|位置以外に鍵・向き・残り回数も管理したい|同じ位置でも未来の行動が違えば別頂点 → 状態BFS|[状態の設計](algorithms/dfs-bfs-modeling.md)・[鍵付きの実装](algorithms/dfs-bfs-states.md#key-state)・[ABC487 Cで座標から偶奇が決まる理由](contests/ABC487-C.md#parity)|
 |無料の移動と有料の移動、方向変更だけを最小化したい|コストが0/1なら先頭と末尾を使い分ける → 0-1 BFS|[0-1 BFS](algorithms/dfs-bfs-states.md#zero-one)・[位置＋方向](algorithms/dfs-bfs-states.md#direction-state)|
 |道ごとに移動コストが違う|非負重みか確認し、暫定距離の小さい順に処理する → Dijkstra|[グラフ探索](learning-notes/05_graph.md)|
 |辺の入力はないが、距離などの条件を満たす相手へ広がる|その場で全候補を調べ、未訪問の隣接先を登録する → 条件で辺を生成するBFS|[ABC304 C — Virus](contests/ABC304-C.md)|
@@ -99,7 +99,7 @@
 |よさそうなものから選んでいいか分からない|その選択へ交換しても損しないか説明する → 貪欲法・交換法|[貪欲法](learning-notes/04_greedy.md)|
 |同じ移動を大量に繰り返す・木の2点距離が欲しい|2のべき乗回の移動を前計算する → ダブリング・LCA|[木とダブリング](algorithms/tree-and-doubling.md)|
 |文字の連続やパターンの出現を調べたい|連続区間の集約か、一致位置の探索かを分ける → ランレングス・Z-algorithm|[文字列処理](algorithms/string-patterns.md)|
-|約数・倍数・素数・大きな数の余りを扱う|整数の性質で調べる数を減らす → GCD・篩・剰余|[数学](learning-notes/07_math.md)|
+|約数・倍数・素数・大きな数の余りを扱う|整数の性質で調べる数を減らす → GCD・篩・剰余|[数学](learning-notes/07_math.md)・[ABC487 Eの余りの周期](contests/ABC487-E.md#remainder-period)|
 
 <a id="complexity-and-correctness"></a>
 
@@ -109,7 +109,8 @@
 |---|---|---|
 |二重ループなので無理だと思ったが、各要素は数回しか見ていない|内側の長さの総和を数える → 計算量の合計評価|[計算量](algorithms/complexity.md)・[ABC483 C](contests/ABC483-C.md)|
 |本当にこの候補だけ調べて十分？|省いた候補が勝てない理由・区間を縮められる理由を説明する → 正しさの証明|[差分更新](techniques/partial-updates.md)・[C：Move One Card](contests/C-Move-One-Card.md) の6章|
-|実装は動いたが、自信がない|小入力で全操作を試し、速い解法と照合する → 愚直解による検証|[C：Move One Card](contests/C-Move-One-Card.md) の8章・[左移動の種類数](techniques/count-distinct-left-moves.md) の7章|
+|実装は動いたが、自信がない|小入力で全操作を試し、速い解法と照合する → 愚直解による検証|[C：Move One Card](contests/C-Move-One-Card.md) の8章・[左移動の種類数](techniques/count-distinct-left-moves.md) の7章・[ABC487 Bのローカル検証](contests/ABC487-B.md#stress-test)|
+|最初から条件を満たしているのに1回多く動く|ループ先頭で変数の意味を決め、初期状態のまま終了条件を試す → ループ不変条件|[ABC487 Bの終了判定と更新順](contests/ABC487-B.md#loop-invariant)|
 |全パターンを試してよい制約か分からない|候補数と1候補の処理量を掛ける → 全探索・bit全探索の見積もり|[計算量](learning-notes/09_complexity.md)・[bit全探索](learning-notes/08_bit.md)|
 
 ## 今後の教材を追加するとき
