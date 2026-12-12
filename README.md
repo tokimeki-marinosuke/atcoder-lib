@@ -76,6 +76,68 @@ AtCoderで学んだアルゴリズムや、解けなかった問題から得た�
 |[1要素を左へ移動した結果の種類数](techniques/count-distinct-left-moves.md)|数え上げ・頻度管理・連続同値の代表化・正規化による重複除去|
 |[任意の目標文字列の部分列カウント](techniques/subsequence-counting.md)|dp[0]=1・接頭辞の方法数・逆順更新で同じ文字の二重使用を防ぐ|
 
+## コンテスト用の解答ファイルを作る
+
+リポジトリ直下で実行します。初回は、サンプルの取得とテストに使う `oj` をインストールします。
+
+```powershell
+python -m pip install online-judge-tools
+oj --version
+```
+
+AtCoderの問題ページを開き、そのURLを `setup_atcoder.py` に渡します。たとえば ABC213 C の場合は次の通りです。
+
+```powershell
+python setup_atcoder.py https://atcoder.jp/contests/abc213/tasks/abc213_c --template basic
+```
+
+`solutions/abc213/c/main.py` に入力処理のひな形が作られ、サンプル入出力は同じフォルダ内の `test/` に保存されます。`--template basic` を省略すると、テンプレートを選ぶメニューが表示されます。Enterで `basic` を選べます。
+
+### コンテストの全問をまとめて準備する
+
+ブラウザーで問題ページが開けるようになったら、リポジトリ直下の PowerShell で実行します。`$contest` と `$problems` を対象のABCに合わせて変更してください。
+
+```powershell
+$contest = 'abc488'
+$problems = 'a', 'b', 'c', 'd', 'e', 'f', 'g'
+foreach ($problem in $problems) {
+    $url = "https://atcoder.jp/contests/$contest/tasks/${contest}_$problem"
+    python setup_atcoder.py $url --template basic
+    if ($LASTEXITCODE -ne 0) { Write-Warning "$problem の準備に失敗しました" }
+}
+```
+
+各問題の `solutions/<コンテストID>/<問題記号>/` に `main.py` と公式サンプル用の `test/` が作られます。途中で取得に失敗した場合も次の問題へ進みます。ブラウザーで失敗した問題を開けるか確認し、問題URLがひな形と異なる場合は実際のURLで1問ずつ準備してください。
+
+### 解答を書いている途中で再実行した場合
+
+すでにある `main.py` はそのまま使われ、`--template basic` を指定していても保存済みの解答は上書きされません。既存の `test/` もそのまま使われます。`main.py` があって `test/` がなければ、サンプルだけ取得します。
+
+### サンプルでテストする
+
+`$contest` と `$problem` を実行したい問題に合わせ、リポジトリ直下から実行します。
+
+```powershell
+$contest = 'abc488'
+$problem = 'c'
+Set-Location "solutions/$contest/$problem"
+oj t -c "python main.py" -D
+```
+
+`AC` なら実行したサンプルに一致しています。`-D` を付けると不一致時の差分が表示されます。`no cases found` が出たら、その問題の `test/` に `.in` と `.out` のペアがあるか確認してください。
+
+### AtCoderに提出する
+
+テストした問題フォルダで実行します。`oj login --check` でログイン状態を確認し、提出先とファイルを確かめてから確認プロンプトに `y` を入力します。
+
+```powershell
+oj login --check https://atcoder.jp/
+$url = "https://atcoder.jp/contests/$contest/tasks/${contest}_$problem"
+oj submit $url main.py
+```
+
+CLIから提出できない場合は、ブラウザーで対象問題の提出欄を開き、言語を選んで `main.py` の内容を貼り付けて提出できます。
+
 ## コンテスト振り返り一覧
 
 |資料|学んだこと|
