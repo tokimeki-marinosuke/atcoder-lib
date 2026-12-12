@@ -5,14 +5,14 @@
     {
       "label": "AtCoder: Test",
       "type": "process",
-      "command": "C:\\Users\\aa073\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\Scripts\\oj.exe",
+      "command": "python",
       "args": [
-        "t",
         "-c",
-        "py \"${fileBasename}\""
+        "import subprocess, sys; from pathlib import Path; from setup_atcoder import find_oj; target = Path(sys.argv[1]); command = subprocess.list2cmdline([sys.executable, target.name]); sys.exit(subprocess.call([find_oj(), 't', '-c', command, '-D'], cwd=target.parent))",
+        "${file}"
       ],
       "options": {
-        "cwd": "${fileDirname}"
+        "cwd": "${workspaceFolder}"
       },
       "group": {
         "kind": "build",
