@@ -138,6 +138,15 @@ oj submit $url main.py
 
 CLIから提出できない場合は、ブラウザーで対象問題の提出欄を開き、言語を選んで `main.py` の内容を貼り付けて提出できます。
 
+## 自作・非公式のAtCoder予想問題
+
+2026年12月20日のABCに向けたクリスマスの練習問題です。問題ページを開いて、まずはヒントを閉じたまま挑戦できます。配点と難易度は独自の想定です。
+
+|自作予想問題|想定配点|独自の難易度目安|
+|---|---|---|
+|[C相当 — Christmas Illumination](contests/predictions/2026-christmas/C.md)|300点|650（茶）|
+|[D相当 — Santa Claus and Snow](contests/predictions/2026-christmas/D.md)|400点|1050（緑）|
+
 ## コンテスト振り返り一覧
 
 |資料|学んだこと|

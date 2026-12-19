@@ -47,7 +47,7 @@
 |困りごと・問題文の言葉|最初に試すこと → 考え方の名前|読む資料|
 |---|---|---|
 |同じ配列の区間和を何度も足し直している|左からの合計を作り、右−左で答える → 累積和|[累積和・いもす法](techniques/prefix-sums-and-imos.md)|
-|範囲内の全要素へ、何度も加算している|更新を終えてから読むなら両端だけ記録する → いもす法|[累積和・いもす法](techniques/prefix-sums-and-imos.md)|
+|範囲内の全要素へ、何度も加算・点灯反転している|更新を終えてから読むなら両端だけ記録する。反転は回数の偶奇で判定する → いもす法|[累積和・いもす法](techniques/prefix-sums-and-imos.md)・[自作予想C — Christmas Illumination](contests/predictions/2026-christmas/C.md)|
 |全マスを同時に更新したい・新しい値をすぐ使ってよいか迷う|更新前後を分ける。確定時刻が層になるなら、自分より前の層だけ使う → 二重バッファ・多始点BFS|[B178のシミュレーションとBFS](contests/paiza-B178.md)|
 |条件を満たす最長の連続区間が欲しい|右端を伸ばし、違反が消えるまで左端を進められるか考える → しゃくとり法|[しゃくとり・区間集計](techniques/sliding-window-and-counting.md)|
 |負数も含む配列で、和がKの区間を数えたい|過去の累積和の出現回数を持つ → 累積和＋辞書|[しゃくとり・区間集計](techniques/sliding-window-and-counting.md)|
@@ -65,6 +65,7 @@
 |---|---|---|
 |毎回、配列の中を探している|存在だけか、個数や位置も必要かを分ける → set・dict・逆引き|[連想配列・集合](techniques/hash-maps-and-sets.md)|
 |ある値以上・以下、予算内で何個までか知りたい|順序や判定が単調かを確認する → ソート・二分探索・累積和との組み合わせ|[ソート](algorithms/sorting.md)・[二分探索](learning-notes/02_binary_search.md)・[ABC231 Cの個数取得](contests/ABC231-C.md)・[ABC487 Eの個数からK番目を探す二分探索](contests/ABC487-E.md#kth-value)|
+|移動距離に上限があり、通過した家の得点を最大にしたい|最初に訪れる端を固定し、残り距離と原点から訪問範囲を求める → 二分探索・累積和|[自作予想D — Santa Claus and Snow](contests/predictions/2026-christmas/D.md)|
 |1位を除外した後の最大値を毎回探している|元の1位と2位を保持する → 上位2要素|[最大値と2番目の最大値](techniques/top-two-values.md)|
 |一部の候補だけ変わるのに全員を再計算している|基準状態を持ち、変更先だけ見る条件を確認する → 差分更新・復元|[差分更新](techniques/partial-updates.md)・[ABC483 C](contests/ABC483-C.md)|
 |同点のときに答えが変わる|優先条件を順番に並べる → タプル比較・同点処理|[同点処理](techniques/tie-breaking.md)|
