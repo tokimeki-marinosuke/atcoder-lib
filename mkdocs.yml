@@ -90,6 +90,9 @@ nav:
       - 区間マージ: techniques/interval-merging.md
       - 1要素を左へ移動した結果の種類数: techniques/count-distinct-left-moves.md
       - 目標文字列の部分列カウント: techniques/subsequence-counting.md
+  - 自作・非公式のAtCoder予想問題:
+      - 自作予想C — Christmas Illumination: contests/predictions/2026-christmas/C.md
+      - 自作予想D — Santa Claus and Snow: contests/predictions/2026-christmas/D.md
   - コンテスト振り返り:
       - AtCoder:
           - ABC487 B・等比数列: contests/ABC487-B.md
