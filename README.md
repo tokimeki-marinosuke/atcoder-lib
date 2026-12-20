@@ -91,7 +91,9 @@ AtCoderの問題ページを開き、そのURLを `setup_atcoder.py` に渡し�
 python setup_atcoder.py https://atcoder.jp/contests/abc213/tasks/abc213_c --template basic
 ```
 
-`solutions/abc213/c/main.py` に入力処理のひな形が作られ、サンプル入出力は同じフォルダ内の `test/` に保存されます。`--template basic` を省略すると、テンプレートを選ぶメニューが表示されます。Enterで `basic` を選べます。
+`solutions/abc213/c/main.py` に入力処理のひな形が作られ、サンプル入出力は同じフォルダ内の `test/` に保存されます。問題文・制約・入出力形式・サンプルを抽出した `problem.md` も作成されます。問題文は閲覧用としてローカルに保存し、Gitの管理対象から除外しています。`--template basic` を省略すると、テンプレートを選ぶメニューが表示されます。Enterで `basic` を選べます。
+
+VS Codeからは `Ctrl+Shift+P` → `Tasks: Run Task` → `AtCoder: Prepare problem` で、問題URLを入力するだけで準備できます。取得した `problem.md` は Markdown プレビュー（`Ctrl+Shift+V`）で読めます。
 
 ### コンテストの全問をまとめて準備する
 
@@ -111,20 +113,34 @@ foreach ($problem in $problems) {
 
 ### 解答を書いている途中で再実行した場合
 
-すでにある `main.py` はそのまま使われ、`--template basic` を指定していても保存済みの解答は上書きされません。既存の `test/` もそのまま使われます。`main.py` があって `test/` がなければ、サンプルだけ取得します。
+すでにある `main.py` はそのまま使われ、`--template basic` を指定していても保存済みの解答は上書きされません。既存の `test/` と `problem.md` もそのまま使われます。未取得のサンプル・問題文は再実行時に取得できます。
 
 ### サンプルでテストする
+
+VS Codeで解答ファイルを開き、`Ctrl+Shift+B` を押すと、その問題フォルダのサンプルを照合できます。各ケースの判定と実際の出力（Actual output）、期待する出力（Expected output）が左右に並び、見出しと区切り線はサンプルごとに色が変わります。長い行はターミナル幅に合わせて折り返します。幅が極端に狭い場合は上下に表示します。
 
 `$contest` と `$problem` を実行したい問題に合わせ、リポジトリ直下から実行します。
 
 ```powershell
 $contest = 'abc488'
 $problem = 'c'
-Set-Location "solutions/$contest/$problem"
-oj t -c "python main.py" -D
+python -X utf8 scripts/test_solution.py "solutions/$contest/$problem/main.py"
 ```
 
-`AC` なら実行したサンプルに一致しています。`-D` を付けると不一致時の差分が表示されます。`no cases found` が出たら、その問題の `test/` に `.in` と `.out` のペアがあるか確認してください。
+`AC` なら実行したサンプルに一致しています。WindowsとLinuxの改行コードの違いを吸収して照合します。`No cases found` が出たら、その問題の `test/` に `.in` と `.out` のペアがあるか確認してください。
+
+通常の `Ctrl+Shift+B` は自動モードです。厳密な照合に失敗した場合は、行順・要素順・1語の文字順を無視した照合も順に試します。`ORDER MATCH (lines)`、`ORDER MATCH (tokens)`、`ORDER MATCH (characters)` が表示されたら、順番や空白の違いを許すとサンプルに一致します。問題文でその並べ替えが許されるか確認してください。
+
+自動モードでは、取得した `problem.md` から出力順の自由が明示された文や、文字の出現回数だけで答えが決まる条件を検出します。検出時は `Comparison rule detected from problem.md` と表示し、対応する照合方法を選びます。曖昧な表現や未対応の書き方では通常の厳密照合と `ORDER MATCH` の通知を使います。
+
+順不同が許されることを確認済みの問題では、`test/comparison-mode.txt` に `unordered-lines`、`unordered-tokens`、`unordered-characters` のいずれかを1行で記録すると、問題文からの自動検出より優先されます。明示的に `--mode exact` を指定すると厳密照合できます。
+
+出力順が自由と確認できた問題では、`Ctrl+Shift+P` → `Tasks: Run Task`（タスクの実行）から次のモードも選べます。
+
+- `AtCoder: Test (unordered lines)` — 各行の要素の並びを保ち、行の順番を入れ替えても一致とする。
+- `AtCoder: Test (unordered tokens)` — 空白区切りのすべての要素について、順番を入れ替えても一致とする。
+
+どちらも同じ出力の出現回数まで比較します。問題文で許される並べ替えに合わせて選択してください。異なる内容にも複数の正解が存在する問題では、問題固有の条件を確認する必要があります。
 
 ### AtCoderに提出する
 

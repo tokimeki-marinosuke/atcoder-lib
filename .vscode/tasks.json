@@ -3,12 +3,30 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "AtCoder: Prepare problem",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-X",
+        "utf8",
+        "${workspaceFolder}/setup_atcoder.py",
+        "${input:atcoderProblemUrl}",
+        "--template",
+        "basic"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "AtCoder: Test",
       "type": "process",
       "command": "python",
       "args": [
-        "-c",
-        "import subprocess, sys; from pathlib import Path; from setup_atcoder import find_oj; target = Path(sys.argv[1]); command = subprocess.list2cmdline([sys.executable, target.name]); sys.exit(subprocess.call([find_oj(), 't', '-c', command, '-D'], cwd=target.parent))",
+        "-X",
+        "utf8",
+        "${workspaceFolder}/scripts/test_solution.py",
         "${file}"
       ],
       "options": {
@@ -23,6 +41,55 @@
         "panel": "shared"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "AtCoder: Test (unordered lines)",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-X",
+        "utf8",
+        "${workspaceFolder}/scripts/test_solution.py",
+        "${file}",
+        "--mode",
+        "unordered-lines"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "AtCoder: Test (unordered tokens)",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-X",
+        "utf8",
+        "${workspaceFolder}/scripts/test_solution.py",
+        "${file}",
+        "--mode",
+        "unordered-tokens"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "atcoderProblemUrl",
+      "type": "promptString",
+      "description": "AtCoderの問題URL"
     }
   ]
 }

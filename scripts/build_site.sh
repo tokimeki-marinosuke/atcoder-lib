@@ -12,6 +12,8 @@ cp README.md problem-solving-index.md build/docs/
 cp -r algorithms techniques contests learning-notes tests build/docs/
 mkdir -p build/docs/solutions
 cp -r solutions/abc487 build/docs/solutions/
+# ローカル閲覧用に取得した問題文は公開サイトに含めない
+find build/docs/solutions -type f -name problem.md -delete
 
 if [ "${1:-build}" = "serve" ]; then
   python -m mkdocs serve
