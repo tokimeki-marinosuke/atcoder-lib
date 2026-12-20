@@ -1,5 +1,9 @@
 # セグメント木：更新のある区間集約
 
+[基本から](#lesson-start) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：区間を木にまとめ、更新と最小値取得を速くする
 
 葉に元の値、親に子の最小値を保存します。左端の5を1に変えると、変わるのはその葉から根までだけです。
@@ -21,6 +25,8 @@ flowchart TD
 1点の変更と、区間の最小値・最大値・和などを交互に処理します。配列を完全二分木の葉に置き、各内部ノードに左右の集約結果を持ちます。1点変更で変わる祖先はO(log N)個。問い合わせ区間を木の区間へ分割しても、各段で左右の端の高々2区間を選ぶのでO(log N)個で集約できます。
 
 必要な演算は**結合法則** `(a op b) op c = a op (b op c)` を満たし、空区間を扱う単位元があるものです。可換である必要はありません。以下は最小値専用で単位元は無限大です。和の1点加算なら[より短いFenwick木](../learning-notes/06_data_structures.md)も検討します。
+
+<a id="demo-segment-tree-segment"></a>
 
 ## 1点代入と区間最小値
 
@@ -92,6 +98,8 @@ for _ in range(q):
 INF
 3
 ```
+
+<a id="lesson-trap"></a>
 
 ## 注意点と次の段階
 

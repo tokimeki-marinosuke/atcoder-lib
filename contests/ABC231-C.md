@@ -1,12 +1,18 @@
 # ABC231 C — Counting 2：ソート後の「探し方」も変える
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [計算量](#lesson-cost) · [過去問](../catalog/problems.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [問題ページ：ABC231 C — Counting 2](https://atcoder.jp/contests/abc231/tasks/abc231_c)
 
 題名・URL・学習時のつまずきはユーザー共有の指示書に基づきます。公式本文への接続は環境の制限で拒否されたため、未確認の数値制約や公式サンプルは記載しません。以下の入力例は教材用の自作例です。
 
+<a id="lesson-start"></a>
+
 ## 概要・使いどころ・判断
 
 N個の値AとQ個の質問xについて、各x以上の要素数を求めます。「多数のしきい値に対する個数」「元の配列は変化しない」が、ソート＋二分探索の目印です。配列の位置関係は不要で、大小の順序を整理できます。
+
+<a id="lesson-cost"></a>
 
 ## 今回のつまずきと、計算量の見直し
 
@@ -37,6 +43,8 @@ flowchart LR
 |xより大きい|`len(A)-bisect_right(A,x)`|右側の個数|
 
 `[1,3,3,7]`でx=3ならleft=1、right=3。x以上は3個、xより大きいのは1個。同値が複数あってもleftは全ての3の左側、rightは右側へ入るので取りこぼしません。
+
+<a id="lesson-example"></a>
 
 ## 最小限のPython実装
 

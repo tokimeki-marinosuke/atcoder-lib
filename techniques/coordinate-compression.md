@@ -1,5 +1,9 @@
 # 座標圧縮：大きな値を、小さな順位へ変換する
 
+[基本から](#lesson-start) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：値は変えるが、大小と同値関係を残す
 
 ```mermaid
@@ -20,6 +24,8 @@ flowchart TD
 3. `rank[x]` で圧縮する。元の値は `values[圧縮後の番号]` で復元する。
 
 N個の入力なら、時間O(N log N)、空間O(N)（辞書操作は平均）。例えばNが20万で値が10の9乗でも、添字は最大N-1になります。
+
+<a id="demo-coordinate-compression-compression"></a>
 
 ## 圧縮・復元・圧縮後の頻度
 

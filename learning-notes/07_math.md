@@ -1,5 +1,9 @@
 # 数学アルゴリズム
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：数の性質で、調べる候補を減らす
 
 試し割りで12を分解する例です。割り切れた分を取り除くと、残りをより小さくできます。
@@ -24,6 +28,8 @@ flowchart LR
 |階乗と逆階乗|同じ法で組合せを多数計算|前処理`O(N+log p)`、各`O(1)`|`O(N)`|
 
 上記は通常の整数演算を定数時間とするモデルです。Pythonの `math.gcd`、`math.lcm`、`math.isqrt`、`math.comb`、`pow(a,k,mod)` が便利です。combは正確な整数を返すため、巨大な結果を何度も計算すると重くなります。
+
+<a id="demo-07-math-math"></a>
 
 ### GCD・LCM・素因数分解
 
@@ -70,6 +76,8 @@ print(*(f'{p}:{e}' for p, e in factors))
 
 合同式では足し算・引き算・掛け算は途中で余りを取れますが、通常の割り算はできません。素数pでaがpの倍数でなければ、フェルマーの小定理から逆元は`a^(p-2) mod p`です。一般の法では逆元は互いに素のときだけ存在します。Python 3.8以降なら `pow(a,-1,m)` も使えます。
 
+<a id="demo-07-math-sieve"></a>
+
 ### 篩と組合せの前計算
 
 入力は`0 ≤ r ≤ n < p=10^9+7`。n以下の素数、`nCr mod p`を出力。実用上nを配列に確保できる範囲にしてください。時間`O(n log log (n+2)+log p)`、空間`O(n)`。
@@ -111,16 +119,26 @@ print(fact[n] * inv_fact[r] % mod * inv_fact[n - r] % mod)
 10
 ```
 
+<a id="lesson-trap"></a>
+
 ## 注意点
 
 1は素数ではありません。素因数分解の最後に残るx>1を忘れないでください。0の素因数分解は定義せず、上の例は正整数のみです。浮動小数点の平方根で境界判定するよりisqrtやp*pを使います。法pが素数でもnがp以上ならn!はpの倍数となり、逆元が存在しません。この逆階乗方式の条件はn<pです。割った余りの計算と整数除算を混同しないようにします。
 
 [DP](03_dp.md)の数え上げでは各遷移でmodを取ると巨大整数の膨張を防げます。
 
+<a id="lesson-example"></a>
+
 ## 練習問題
 
+<a id="practice-abc070-c"></a>
+
 - [abc070_c：LCMの繰り返し](https://atcoder.jp/contests/abc070/tasks/abc070_c)
+<a id="practice-abc084-d"></a>
+
 - [abc084_d：素数判定と累積和](https://atcoder.jp/contests/abc084/tasks/abc084_d)
+<a id="practice-abc156-d"></a>
+
 - [abc156_d：mod上の組合せ](https://atcoder.jp/contests/abc156/tasks/abc156_d)
 
 [目次へ](README.md)

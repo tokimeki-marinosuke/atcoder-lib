@@ -1,5 +1,9 @@
 # AtCoder・競技プログラミングの頻出技術 早見表
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：まず「何を求めたいか」から入口を選ぶ
 
 これは入口の案内です。選んだ後に、更新の有無・重み・単調性などの前提を各資料で確認します。
@@ -76,18 +80,20 @@ Nは配列長、V/Eは頂点数/辺数、Qは問い合わせ数、Wは容量、K
 
 ※数値キーの通常の競技プログラミング上の見積もりです。長い文字列の比較や巨大整数には長さに応じた時間が必要です。
 
+<a id="lesson-example"></a>
+
 ## 実装を助ける標準ライブラリ
 
-|機能|典型的な使い方・注意|
-|---|---|
-|`collections.deque`|BFS、両端操作。list.pop(0)を避ける|
-|`Counter` / `defaultdict`|頻度表・隣接グループ。必要なキーだけ保持する|
-|`bisect`|二分探索。insortは要素移動を含めO(N)|
-|`heapq`|優先度付きキュー。配列全体は整列済みではない|
-|`itertools.accumulate`|累積和。`initial=0`なら長さN+1の接頭辞和|
-|`itertools.permutations` / `combinations`|順列・組合せ全探索。生成する総数に注意|
-|`math.gcd` / `lcm` / `isqrt` / `comb`|整数計算。combの巨大整数の費用にも注意|
-|`functools.cache`|メモ化DP。状態数・メモリ・再帰の深さを確認|
+|機能|典型的な使い方・注意|時間の目安|
+|---|---|---|
+|`collections.deque`|BFS、両端操作。list.pop(0)を避ける|両端 各 O(1)|
+|`Counter` / `defaultdict`|頻度表・隣接グループ。必要なキーだけ保持する|集計 平均 O(N)|
+|`bisect`|二分探索。insortは要素移動を含めO(N)|各 O(log N)|
+|`heapq`|優先度付きキュー。配列全体は整列済みではない|追加・削除 各 O(log N)|
+|`itertools.accumulate`|累積和。`initial=0`なら長さN+1の接頭辞和|O(N)|
+|`itertools.permutations` / `combinations`|順列・組合せ全探索。生成する総数に注意|列挙 P(N,r)・C(N,r) 個|
+|`math.gcd` / `lcm` / `isqrt` / `comb`|整数計算。combの巨大整数の費用にも注意|GCD は対数、組合せは桁数依存|
+|`functools.cache`|メモ化DP。状態数・メモリ・再帰の深さを確認|状態数 × 1状態の処理|
 
 ## 解法を選んだ後の確認
 

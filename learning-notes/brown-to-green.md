@@ -1,6 +1,10 @@
 # 茶色から緑色を目指す：基本技術を組み合わせる学習順
 
+[基本から](#lesson-start) · [関連問題](#lesson-more) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 AtCoderの茶色から緑色を目指す方向けに、まず身につけたい基礎と次に組み合わせる技術を整理します。色とアルゴリズムが1対1に対応するわけではなく、この順番だけで到達を保証するものではありません。コンテストの問題ごとに必要な知識・考察・実装が変わります。
+
+<a id="lesson-start"></a>
 
 ## 図でつかむ：覚える → 選ぶ → 組み合わせる
 
@@ -14,29 +18,29 @@ flowchart TD
 
 ## まず取り組む4項目
 
-|順番|資料|問題の見抜き方|次へ進む目安|
-|---|---|---|---|
-|1|[連想配列・集合](../techniques/hash-maps-and-sets.md)|何回あるか、どこにあるか、存在するか|list・dict・set・Counterを使い分ける|
-|2|[座標圧縮](../techniques/coordinate-compression.md)|値は巨大だが、大小関係だけでよい|復元でき、距離は保存されないと説明できる|
-|3|[累積和・いもす法](../techniques/prefix-sums-and-imos.md)|同じ配列の区間和や、全区間加算を繰り返す|半開区間と長さN+1の意味を説明できる|
-|4|[二分探索](02_binary_search.md)|整列した値や単調な判定の境界を探す|left/right、境界外、同値を扱える|
+|順番|資料|問題の見抜き方|次へ進む目安|時間の目安|
+|---|---|---|---|---|
+|1|[連想配列・集合](../techniques/hash-maps-and-sets.md)|何回あるか、どこにあるか、存在するか|list・dict・set・Counterを使い分ける|参照 平均 O(1)|
+|2|[座標圧縮](../techniques/coordinate-compression.md)|値は巨大だが、大小関係だけでよい|復元でき、距離は保存されないと説明できる|O(N log N)|
+|3|[累積和・いもす法](../techniques/prefix-sums-and-imos.md)|同じ配列の区間和や、全区間加算を繰り返す|半開区間と長さN+1の意味を説明できる|O(N+Q)|
+|4|[二分探索](02_binary_search.md)|整列した値や単調な判定の境界を探す|left/right、境界外、同値を扱える|各 O(log N)|
 
 ソート・計算量に不安があれば先に[ソート](01_sorting.md)と[計算量](09_complexity.md)を復習します。4項目の基本は既存資料を補強しており、似た実装を暗記し直す必要はありません。
 
 ## 次に組み合わせる近い技術
 
-|目的|組み合わせ|使える条件・重要な注意|資料|
-|---|---|---|---|
-|同じ値のペア数|Counter＋組合せ|同じ要素を2回選ばない|[連想配列](../techniques/hash-maps-and-sets.md)|
-|区間内に値xが何個あるか|値→出現位置＋bisect|位置リストを昇順に保持、元配列は並べ替えない|[逆引き](../techniques/hash-maps-and-sets.md)|
-|xに最も近い値|ソート＋bisect|挿入位置の左右、同距離の優先規則|[二分探索](02_binary_search.md)|
-|予算内の先頭からの最大個数|累積和＋bisect|非負費用なら累積和は非減少、0円とrightに注意|[二分探索](02_binary_search.md)|
-|和がKの区間数|累積和＋頻度辞書|負数も可。現在値は照会後に登録|[区間集計](../techniques/sliding-window-and-counting.md)|
-|重複なしの最長連続区間|しゃくとり＋頻度表|右端・左端が戻らないことを説明する|[しゃくとり](../techniques/sliding-window-and-counting.md)|
-|区間へまとめて加算|差分配列・いもす法|加算後の最終値だけ欲しい場合に適する|[いもす法](../techniques/prefix-sums-and-imos.md)|
-|重なる区間の総長|ソート＋区間マージ|選択する貪欲法とは目的が違う|[区間マージ](../techniques/interval-merging.md)|
-|最小値・最大値を繰り返し更新|heapq|ヒープ配列全体は整列済みではない|[データ構造](06_data_structures.md)|
-|更新しながら小さい値の個数を取得|座標圧縮＋Fenwick木|前計算対象に必要な値を全て入れる|[座標圧縮](../techniques/coordinate-compression.md)・[Fenwick木](06_data_structures.md)|
+|目的|組み合わせ|使える条件・重要な注意|資料|時間の目安|
+|---|---|---|---|---|
+|同じ値のペア数|Counter＋組合せ|同じ要素を2回選ばない|[連想配列](../techniques/hash-maps-and-sets.md)|平均 O(N)|
+|区間内に値xが何個あるか|値→出現位置＋bisect|位置リストを昇順に保持、元配列は並べ替えない|[逆引き](../techniques/hash-maps-and-sets.md)|平均 O(N+Q log N)|
+|xに最も近い値|ソート＋bisect|挿入位置の左右、同距離の優先規則|[二分探索](02_binary_search.md)|O((N+Q) log N)|
+|予算内の先頭からの最大個数|累積和＋bisect|非負費用なら累積和は非減少、0円とrightに注意|[二分探索](02_binary_search.md)|O(N+Q log N)|
+|和がKの区間数|累積和＋頻度辞書|負数も可。現在値は照会後に登録|[区間集計](../techniques/sliding-window-and-counting.md)|平均 O(N)|
+|重複なしの最長連続区間|しゃくとり＋頻度表|右端・左端が戻らないことを説明する|[しゃくとり](../techniques/sliding-window-and-counting.md)|平均 O(N)|
+|区間へまとめて加算|差分配列・いもす法|加算後の最終値だけ欲しい場合に適する|[いもす法](../techniques/prefix-sums-and-imos.md)|O(N+Q)|
+|重なる区間の総長|ソート＋区間マージ|選択する貪欲法とは目的が違う|[区間マージ](../techniques/interval-merging.md)|O(N log N)|
+|最小値・最大値を繰り返し更新|heapq|ヒープ配列全体は整列済みではない|[データ構造](06_data_structures.md)|各 O(log N)|
+|更新しながら小さい値の個数を取得|座標圧縮＋Fenwick木|前計算対象に必要な値を全て入れる|[座標圧縮](../techniques/coordinate-compression.md)・[Fenwick木](06_data_structures.md)|O((N+Q) log N)|
 
 最初からセグメント木やLCAを全て暗記するより、dictやソート、累積和で十分な問題を見抜く練習を優先します。更新を伴う問題が増えたらFenwick木・[セグメント木](../algorithms/segment-tree.md)へ進みます。
 
@@ -49,6 +53,8 @@ flowchart TD
 - [基本DP](03_dp.md)：状態定義・初期条件・遷移・計算順を言語化する。
 - [GCD・素因数分解・剰余](07_math.md)：整数の性質で全探索を減らす。
 - [Union-Find](06_data_structures.md)：辺を追加したときの連結性を扱う。
+
+<a id="lesson-more"></a>
 
 ## 1テーマの復習手順
 

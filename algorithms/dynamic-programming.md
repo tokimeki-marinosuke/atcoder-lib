@@ -1,5 +1,9 @@
 # 動的計画法（DP）：今後の学習テーマ
 
+[基本から](#lesson-start) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：小さい問題の答えを保存し、次の答えを作る
 
 フィボナッチ数列なら、直前2つの結果を足して次を求めます。
@@ -15,7 +19,11 @@ flowchart LR
 
 ## 考え方
 
+[二択の枝からDPを作る](../learning-notes/dp-practice.md#jump)と、O(2^N) 個の葉を O(NX) の表へまとめる手順を追えます。[容量から価値に軸を替える例](../learning-notes/dp-practice.md#value)は O(NV) です。
+
 同じ部分問題を繰り返し解く代わりに、答えを保存して再利用します。「状態は何か」「初期値は何か」「どの状態から遷移するか」を先に文章にします。必要な情報が状態に含まれていないと正しく解けません。
+
+<a id="demo-dynamic-programming-dp"></a>
 
 ## フィボナッチ数列
 

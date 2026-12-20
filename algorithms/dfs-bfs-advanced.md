@@ -1,8 +1,12 @@
 # DFS・BFSの発展パターン：木・閉路・全探索・二部判定
 
+[基本から](#lesson-start) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [基本の行きがけ・帰りがけ](../learning-notes/05_graph.md)を、目的に応じて変える章です。全て同じvisitedを使うのではなく、「発見済み」「探索中」「今の経路で使用中」「色」を区別します。
 
 <a id="tree"></a>
+
+<a id="lesson-start"></a>
 
 ## 7. 木のDFSと部分木：戻るときに答えを集める
 
@@ -15,6 +19,8 @@ flowchart TD
     B --> D["3: サイズ1"]
     B --> E["4: サイズ1"]
 ```
+
+<a id="demo-dfs-bfs-advanced-tree"></a>
 
 ### 帰りがけのイベントを明示する
 
@@ -70,6 +76,8 @@ print(*size)
 
 **間違い・変形**：行きがけで子の値を足すと未計算です。この親だけを除く実装は木専用で、一般グラフに流用すると閉路を何度も探索します。全方向からの値が必要なら全方位木DP、部分木の問い合わせならDFS順で区間化する応用へ進みます。木の距離とLCAは[既存資料](tree-and-doubling.md)へ。
 
+<a id="drill-dfs-bfs-advanced-tree"></a>
+
 **Level 2：頂点1の子に頂点5を追加すると、変わるsizeは？**
 
 <details markdown="1">
@@ -98,6 +106,8 @@ flowchart LR
     B --> C["2: 探索中"]
     C -->|"探索中0へ戻る → 閉路"| A
 ```
+
+<a id="demo-dfs-bfs-advanced-cycle"></a>
 
 ### 再帰なしの3色DFS
 
@@ -155,6 +165,8 @@ Yes
 
 **間違い・変形**：無向グラフは逆向きの親への辺が必ずあります。それを閉路と判定してはいけません。単純な無向グラフでは親への辺を除外し、既訪問の別の頂点へ着くかを調べます。多重辺があるなら親の頂点番号ではなく辺IDを使い、同じ親への別の辺を区別します。有向グラフなら[トポロジカルソート](graph-patterns.md)でも閉路の有無を判定できます。
 
+<a id="drill-dfs-bfs-advanced-cycle"></a>
+
 **Level 3：自己ループ1→1と、完了済みの頂点への辺は同じ扱い？**
 
 <details markdown="1">
@@ -185,6 +197,8 @@ flowchart TD
     B --> C["別の枝0→2→3へ進む"]
     C --> D["同じ目標3でも別の経路として数える"]
 ```
+
+<a id="demo-dfs-bfs-advanced-backtracking"></a>
 
 ### 経路の印を戻すDFS
 
@@ -238,6 +252,8 @@ print(answer)
 
 **間違い・変形**：seenを戻さない普通のDFSにすると2本目の目標を見失います。逆に到達性だけの問題で印を戻すと膨大な再探索になります。「経路の使用集合」が違えば別状態なので、単純な頂点ごとのメモ化もできません。小さい頂点数なら集合をbitにしてbit DPへ発展できます。再帰上限を増やしても階乗時間の問題は解決しません。
 
+<a id="drill-dfs-bfs-advanced-backtracking"></a>
+
 **Level 3：この例でon_pathを最後にFalseへ戻さないと、どこで困る？**
 
 <details markdown="1">
@@ -266,6 +282,8 @@ flowchart LR
     A --> C["2: 色1"]
     B -->|"1と2が同色なのに隣接 → No"| C
 ```
+
+<a id="demo-dfs-bfs-advanced-bipartite"></a>
 
 ### 全成分を2色に塗る
 
@@ -318,6 +336,8 @@ No
 **処理順**：0を色0、1と2を色1にすると、辺1–2で同色の隣接を見つけます。未訪問-1を色0と混同しません。分断された成分も外側ループで全て調べます。
 
 **間違い・変形**：二部グラフだと分かっても、全頂点をペアにできるとは限りません。2色への分割と[最大マッチング](bipartite-matching.md)は別の目的です。上下左右のグリッドは(r+c)%2で必ず反対色へ動くので、最初から2色が決まります。斜め移動まで辺に入れるとこの性質が崩れる場合があります。
+
+<a id="drill-dfs-bfs-advanced-bipartite"></a>
 
 **Level 4：二部グラフの星形K1,3で、全員を2人組にできる？**
 

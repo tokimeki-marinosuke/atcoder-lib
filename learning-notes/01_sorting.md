@@ -1,5 +1,9 @@
 # ソート
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：半分ずつ整列してから、順番に併合する
 
 マージソートのイメージです。実用上は組込みのsortやsortedを使い、ここでは分割と併合の考え方を理解します。
@@ -29,6 +33,8 @@ flowchart TD
 Pythonのソートは安定です。同じキーの要素の入力順は保たれます。整列済みの区間を利用するTimsort系の実装で、既に整列していれば`O(N)`になる場合があります。組込みソートも補助領域を使うので、sortを「追加空間`O(1)`」とはしません。
 
 `key` は要素から比較用の値を1回ずつ作ります。タプルは左の項目から辞書順で比較されます。数値文字列は文字列のままだと `"10" < "2"` です。数として並べるなら整数に変換します。
+
+<a id="demo-01-sorting-sort"></a>
 
 ### 昇順・降順・安定な複数キー
 
@@ -83,6 +89,10 @@ sora 80
 
 マージソートでは左右を整列した後、両方の先頭の小さい方を選びます。各段の併合は合計`O(N)`、段数は`O(log N)`です。例 `[4, 1, 3, 2]` は `[1, 4]` と `[2, 3]` を作り、1→2→3→4の順で併合します。
 
+<a id="merge-sort"></a>
+
+<a id="demo-01-sorting-merge-sort"></a>
+
 ### マージソート
 
 入力はNとN個の整数。時間`O(N log N)`、スライス・出力・再帰を含むピーク空間`O(N)`。再帰の深さは`O(log N)`です。
@@ -128,6 +138,8 @@ print(*merge_sort(a))
 1 2 3 4
 ```
 
+<a id="demo-01-sorting-compression"></a>
+
 ### 座標圧縮
 
 圧縮後の復元、頻度表、距離の注意点、Fenwick木との組み合わせは[座標圧縮の専用ページ](../techniques/coordinate-compression.md)へ進んでください。
@@ -157,6 +169,8 @@ print(*(rank[x] for x in a))
 2 1 2 0 1
 ```
 
+<a id="lesson-trap"></a>
+
 ## よくある間違い
 
 - `a = a.sort()` と書くとaがNoneになります。
@@ -165,10 +179,18 @@ print(*(rank[x] for x in a))
 - 最大K個だけ欲しい場合は全ソートと `heapq.nlargest` を比較します。Kが小さいとヒープが有利です。
 - 安定性は同じキーに対する性質です。別の項目もkeyに入れると、その項目で並べ替わります。
 
+<a id="lesson-example"></a>
+
 ## 練習問題
 
+<a id="practice-abc088-b"></a>
+
 - [abc088_b：降順に並べて交互に取る](https://atcoder.jp/contests/abc088/tasks/abc088_b)
+<a id="practice-abc132-c"></a>
+
 - [abc132_c：中央値付近の境界](https://atcoder.jp/contests/abc132/tasks/abc132_c)
+<a id="practice-abc142-c"></a>
+
 - [abc142_c：元の添字を保持して並べる](https://atcoder.jp/contests/abc142/tasks/abc142_c)
 
 [目次へ](README.md)

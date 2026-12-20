@@ -1,5 +1,9 @@
 # 同点処理：比較条件を1か所にまとめる
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：同票なら、次の比較条件で決める
 
 「票数が多い順、その次に番号が小さい順」という優先順位を、全ての比較で共通にします。
@@ -26,6 +30,10 @@ flowchart TD
 |`sorted()`|`(-votes[i], i)`|良い順に全候補を並べる|
 
 `min`と`max`はN要素を調べると `O(N)`、sortedは `O(N log N)`。候補者1人ずつのキー比較は通常 `O(1)` です。同票時に小さい番号を選びたいのに `max(..., key=lambda i: (votes[i], i))` とすると逆になります。
+
+<a id="demo-tie-breaking-tie"></a>
+
+<a id="lesson-example"></a>
 
 ## 実行可能な境界テスト
 

@@ -1,5 +1,9 @@
 # 連想配列・集合：値から情報をすぐ引く
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [計算量](#lesson-cost) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：値をキーに、回数や位置をまとめる
 
 配列の位置から値を読むlistに対して、dictは「値や名前」から情報を引く道具です。
@@ -10,6 +14,8 @@ flowchart LR
     B --> C["頻度<br/>7 → 3回、2 → 1回"]
     B --> D["出現位置<br/>7 → 0, 2, 3<br/>2 → 1"]
 ```
+
+<a id="lesson-cost"></a>
 
 ## 選び方・計算量
 
@@ -24,6 +30,8 @@ dictとsetはハッシュを使います。N種類保持すると空間O(N)、�
 
 整数キーが0〜N-1に収まり密ならlistで十分です。一方、値が10の9乗のように大きくても、出現する種類が少なければdictで出現分だけ持てます。添字として連続した順位が必要なら[座標圧縮](coordinate-compression.md)を使います。
 
+<a id="lesson-trap"></a>
+
 ## 取り出し方と注意点
 
 - `d[key]` は未登録ならKeyError、`d.get(key, 0)` は未登録なら0を返し、キーは追加しません。
@@ -32,6 +40,10 @@ dictとsetはハッシュを使います。N種類保持すると空間O(N)、�
 - `Counter(a)[x]` は未出現なら0です。`set(a)`は回数を捨てるので頻度集計の代用にはなりません。
 - dictは挿入順で、キーの昇順ではありません。大小の境界を探すならソートとbisectを使います。
 - listはキーにできませんが、要素もハッシュ可能なtupleなら使えます。辞書の走査中にキー数を変えないようにします。
+
+<a id="demo-hash-maps-and-sets-hash"></a>
+
+<a id="lesson-example"></a>
 
 ## 同じ値を選ぶ2要素の組数
 
@@ -61,9 +73,13 @@ print(answer)  # 同じ組を2回数えない
 4
 ```
 
+<a id="positions"></a>
+
 ## 出現位置の逆引き＋二分探索
 
 配列を左から読み、値ごとに添字を追加すれば、出現位置リストは自然に昇順になります。区間 `[l,r)` にxが何回あるかは、xの位置リスト上の `bisect_left(r) - bisect_left(l)` です。元の配列をソートすると位置情報が壊れるので、ソートしません。
+
+<a id="demo-hash-maps-and-sets-positions"></a>
 
 ## 区間内の指定値の個数
 

@@ -3,6 +3,42 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "教材: 一覧を生成",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/catalog.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "教材: 目録を検査",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/catalog.py", "--check"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "教材: 検査とテスト",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "-m", "unittest", "discover", "-s", "tests"],
+      "dependsOn": "教材: 目録を検査",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "教材: サイトをプレビュー",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/build_site.py", "serve"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PYTHONPATH": "${workspaceFolder}/build/deps" }
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "AtCoder: Prepare problem",
       "type": "process",
       "command": "python",

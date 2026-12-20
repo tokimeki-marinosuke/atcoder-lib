@@ -1,6 +1,10 @@
 # ABC487 C — Melonpan：上下左右で反転する偶奇とBFS
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [過去問](../catalog/problems.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [公式問題](https://atcoder.jp/contests/abc487/tasks/abc487_c)・[公式解説](https://atcoder.jp/contests/abc487/editorial/29951)
+
+<a id="lesson-start"></a>
 
 ## 図でつかむ
 
@@ -24,6 +28,8 @@
 どの道で着いても比較方向は座標から決まります。あらかじめ移動可能な辺が固定されたグラフとみなせば、同じ頂点を再訪する経路は、その間の閉路を削って短くできます。最短経路には再訪がないので、食べたマスの集合を持たずに座標だけを訪問済みとして管理できます。
 
 同じ座標でも経路によって次の選択肢が変わる場合は `visited[y][x][state]` を使います。例えば移動回数の偶奇、向き、残り回数、アイテム、壊した壁の数、直前の辺の色が状態になります。斜め移動を許すと1歩で `y+x` の偶奇が変わらない場合があるので、今回の省略が成立するかを確認します。[状態付きBFS](../algorithms/dfs-bfs-states.md)
+
+<a id="lesson-example"></a>
 
 ## 実装と検証
 

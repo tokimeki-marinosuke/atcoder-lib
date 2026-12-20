@@ -1,6 +1,10 @@
 # ABC487 B — D/vided by 2：現在の状態を判定してから更新
 
+[基本から](#lesson-start) · [失敗例](#lesson-trap) · [過去問](../catalog/problems.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [公式問題](https://atcoder.jp/contests/abc487/tasks/abc487_b)・[公式解説](https://atcoder.jp/contests/abc487/editorial/29984)
+
+<a id="lesson-start"></a>
 
 ## 図でつかむ
 
@@ -12,6 +16,8 @@
 |2|5|15|2を出力|
 
 <a id="loop-invariant"></a>
+
+<a id="lesson-trap"></a>
 
 ## つまずきとループ不変条件
 
