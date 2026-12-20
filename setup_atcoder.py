@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""AtCoderの問題フォルダとサンプルを自動生成する。"""
+"""AtCoderの問題フォルダ、サンプル、問題文を準備する。"""
 
 import argparse
 import re
@@ -120,6 +120,18 @@ def find_oj():
     )
 
 
+def download_statement(url, destination):
+    from scripts.problem_statement import fetch_statement
+
+    if destination.exists():
+        print(f"既存の問題文を保持: {destination.name}")
+        return
+    print(f"問題文取得中: {url}")
+    markdown = fetch_statement(url)
+    destination.write_text(markdown, encoding="utf-8")
+    print(f"保存: {destination.relative_to(ROOT)}")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="AtCoder問題のフォルダを準備します"
@@ -195,6 +207,8 @@ def main():
                 )
                 return result.returncode
 
+        download_statement(canonical_url, directory / "problem.md")
+
         print(
             f"\n準備完了: {directory.relative_to(ROOT)}"
         )
@@ -209,7 +223,8 @@ def main():
         FileNotFoundError,
         EOFError,
         KeyboardInterrupt,
-        OSError
+        OSError,
+        ImportError
     ) as exc:
         print(f"エラー: {exc}", file=sys.stderr)
         return 1

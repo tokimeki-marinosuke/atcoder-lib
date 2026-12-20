@@ -1,3 +1,5 @@
 # MkDocs のビルド用コピーと生成サイト
 build/
 __pycache__/
+# AtCoderから取得した閲覧用の問題文
+solutions/**/problem.md
