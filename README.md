@@ -1,16 +1,77 @@
-# atcoder-lib
-自分用atcoderで問題を解くときに役立つ知識詰め合わせセット
+# AtCoderLib　過去問・Python・解法を探す
+
+<a id="atcoder-lib"></a>
+
+<!-- local:start -->
+
+VS Code では `Ctrl+Shift+F` で `会議`、`489C`、`辞書`、`bisect_right`、`ぐるぐる` を検索。対象を `catalog/*.md` に絞ると一覧から開けます。
+
+<!-- local:end -->
+
+<!-- home:start -->
+
+|入口|ここで分かること|
+|---|---|
+|[過去問を探す](catalog/problems.md)|番号・題材・記憶で探す。ABC489 C、会議、部屋の移動|
+|[Pythonの書き方](catalog/python.md)|引数・戻り値・最小例。辞書に追加、bisect_right、extend|
+|[計算量から探す](learning-notes/cost.md)|N と Q の総回数、前処理、1回あたりの費用|
+|[問題文から考える](problem-solving-index.md)|「以下の個数」「予約」「ちょうどX」を最初の式にする|
+|[解法名から探す](catalog/methods.md)|BFS、DP、二分探索の基本形と使い分け|
+|[コンテストを振り返る](catalog/reviews.md)|ABC489、境界ミス、焦って手が止まったときの一手|
+|[基本から練習する](learning-notes/basics.md)|配列から頻度、全探索からDPへ条件を変える|
+|[WA・TLE・REを直す](learning-notes/debug.md)|添字、初期化、二重ループの最小反例|
+
+<!-- home:end -->
+
+<!-- catalog:start -->
+
+## 最近追加した問題
+
+|名前|時間計算量|主な内容|次に読む|
+|---|---|---|---|
+|[ABC489 C　Meeting Room Reservation](contests/ABC489-C.md)|全室走査 O(NQ) → 半開区間・二分探索 O(N log N + Q log N)|会議中ずっと空いている部屋の数|[予約の重なり](learning-notes/basics.md#interval)|
+|[ABC489 D　Christmas Wish Exchange](contests/ABC489-D.md)|全配布 平均 O(N·2^N) → 再集計 O(N²) → 関数グラフ・入次数 O(N)|希望どおり交換できる最大人数|[関数グラフ](learning-notes/basics.md#move)|
+|[ABC488 D　Moving Rooms](contests/ABC488-D.md)|全員のリストを移す O(N²) → 関数グラフ・ダブリング O(N log N)|いつか同じ場所に集まる組数|[関数グラフ](learning-notes/basics.md#move)|
+|[paizaの森 B相当　タスクスケジューリング](contests/paiza-scheduling.md)|O(N log N)|重ならない仕事の最大件数|[区間貪欲・交換法](learning-notes/04_greedy.md)|
+
+## よく引くPython
+
+|名前|時間計算量|主な内容|次に読む|
+|---|---|---|---|
+|[`dict.get(key, default)`](python/dict.md#py-get)|平均 O(1)|キーがないときだけ既定値を返す|[種類ごとの数](learning-notes/basics.md#frequency)|
+|[`bisect_right(a, x)`](python/bisect.md#py-bisect-right)|O(log N)|同じ値を通過して x 以下の個数を得る|[ABC489 C　Meeting Room Reservation](contests/ABC489-C.md)|
+|[`list.extend(values)`](python/lists.md#py-extend)|償却 O(M)|配列をまとめる。末尾に中身を順に足す|[ABC488 D　Moving Rooms](contests/ABC488-D.md)|
+
+## 制約から試す基本形
+
+|名前|時間計算量|主な内容|次に読む|
+|---|---|---|---|
+|[条件を満たす数](learning-notes/basics.md#count)|O(N)|何個か聞かれたら1回走査|[`sum(a, start=0)`](python/numbers.md#py-sum)|
+|[2人を選ぶ](learning-notes/basics.md#pairs)|O(N²) → 平均 O(N)|和がXの異なる添字を過去の頻度で数える|[`dict.get(key, default)`](python/dict.md#py-get)|
+|[ABC240 C　Jumping Takahashi](contests/ABC240-C.md)|二択の列挙 O(2^N) → 集合で到達位置だけ保持 平均 O(Σ 到達数) → 到達可能性DP O(NX)|ちょうどXに着けるか|[二択から作るDP](learning-notes/dp-practice.md#jump)|
+|[二択から作るDP](learning-notes/dp-practice.md#jump)|O(NX)|ジャンプでちょうどX。次の配列へ更新する|[ABC240 C　Jumping Takahashi](contests/ABC240-C.md)|
+
+## 大会別振り返り
+
+|名前|時間計算量|主な内容|次に読む|
+|---|---|---|---|
+|[ABC489　振り返り](contests/ABC489.md)|ABC489 C O(N log N + Q log N)、ABC489 D O(N)|本番での気づき・順位表を見て戻ったCとDの次の一手|[ABC489 C　Meeting Room Reservation](contests/ABC489-C.md)|
+|[ABC487　振り返り](catalog/reviews.md#abc487-review)|ABC487 B O(1)（最大8枚）、ABC487 C O(N²)、ABC487 E O(A+B+log(pK))|終了判定、偶奇、余りの周期を別々に復習|[ABC487 B　D/vided by 2](contests/ABC487-B.md)|
+
+<!-- catalog:end -->
+
+[解答を見ずに再挑戦](learning-notes/retry.md) · [制約を変えてDPを練習](learning-notes/dp-practice.md) · [旧教材の対応表](catalog/migration.md)
 
 ## 技術名が分からないとき：困りごとから探す
 
 [困りごと索引](problem-solving-index.md)で、**問題の言葉 → 最初に試すこと → 具体的な教材**をたどれます。
 
-|今、何に困っている？|索引の入口|
-|---|---|
-|1個動かすとどこが変わる？ AをBにできる？|[操作・不一致区間・中央の確認](problem-solving-index.md#operation-and-comparison)|
-|同じ結果を何度も数えてしまう|[重複除去・代表・正規化](problem-solving-index.md#counting-and-duplicates)|
-|区間を何度も調べる・まとめて更新したい|[区間・範囲・更新](problem-solving-index.md#ranges-and-updates)|
-|候補をどう絞る？ 正しいか、間に合うか不安|[候補の選択](problem-solving-index.md#search-and-choice)・[検証と計算量](problem-solving-index.md#complexity-and-correctness)|
+|今、何に困っている？|索引の入口|時間の目安|
+|---|---|---|
+|1個動かすとどこが変わる？ AをBにできる？|[操作・不一致区間・中央の確認](problem-solving-index.md#operation-and-comparison)|O(N)|
+|同じ結果を何度も数えてしまう|[重複除去・代表・正規化](problem-solving-index.md#counting-and-duplicates)|平均 O(N)|
+|区間を何度も調べる・まとめて更新したい|[区間・範囲・更新](problem-solving-index.md#ranges-and-updates)|O(N+Q)|
+|候補をどう絞る？ 正しいか、間に合うか不安|[候補の選択](problem-solving-index.md#search-and-choice)・[検証と計算量](problem-solving-index.md#complexity-and-correctness)|ペア O(N²)|
 
 ## 問題を解くときの入口
 
@@ -22,25 +83,25 @@
 
 [DFS・BFS実践コースの学習順](learning-notes/graph-search-roadmap.md)から、「何を頂点・辺・状態にするか」を考え、基本コードを問題に合わせて変形する練習ができます。
 
-|段階|資料|
-|---|---|
-|仕組みとモデル化|[基礎](learning-notes/05_graph.md) → [問題文からグラフへ](algorithms/dfs-bfs-modeling.md)|
-|目的に合わせて変更|[到達・成分・グリッド・経路・複数始点](algorithms/dfs-bfs-patterns.md)・[変更行の比較](algorithms/dfs-bfs-transformations.md)|
-|状態と探索の発展|[鍵・向き・0-1 BFS](algorithms/dfs-bfs-states.md)・[木・閉路・全探索・二部判定](algorithms/dfs-bfs-advanced.md)|
-|探索を割当に使う|[二部マッチング](algorithms/bipartite-matching.md) → [paiza S082のタイル敷き詰め](contests/paiza-S082.md)|
+|段階|資料|時間の目安|
+|---|---|---|
+|仕組みとモデル化|[基礎](learning-notes/05_graph.md) → [問題文からグラフへ](algorithms/dfs-bfs-modeling.md)|O(V+E)|
+|目的に合わせて変更|[到達・成分・グリッド・経路・複数始点](algorithms/dfs-bfs-patterns.md)・[変更行の比較](algorithms/dfs-bfs-transformations.md)|O(V+E)|
+|状態と探索の発展|[鍵・向き・0-1 BFS](algorithms/dfs-bfs-states.md)・[木・閉路・全探索・二部判定](algorithms/dfs-bfs-advanced.md)|状態探索 O(HW)、木 O(N)|
+|探索を割当に使う|[二部マッチング](algorithms/bipartite-matching.md) → [paiza S082のタイル敷き詰め](contests/paiza-S082.md)|O(HW√(HW))|
 
 ## 図から読む
 
 各解説の冒頭の「図でつかむ」で、**何をしたいか → 何を変えるか → 何が得られるか**を確認できます。図の具体例を見てから、本文の成立条件・計算量・実装へ進んでください。図はGitHub標準のMermaid表示に対応し、値や操作も文字で併記しています。
 
-|つかみたいイメージ|図のある資料|
-|---|---|
-|問題の特徴から手法を選ぶ|[技術の入口マップ](algorithms/common-techniques.md)|
-|区間の両端だけを変える|[いもす法](techniques/prefix-sums-and-imos.md)|
-|窓を伸ばして、条件違反を取り除く|[しゃくとり](techniques/sliding-window-and-counting.md)|
-|更新した葉から根まで値を直す|[セグメント木](algorithms/segment-tree.md)|
-|小さい問題の答えを足して次へ進む|[階段DP](learning-notes/03_dp.md)|
-|辞退者の票だけ動かして戻す|[ABC483 C](contests/ABC483-C.md)|
+|つかみたいイメージ|図のある資料|時間の目安|
+|---|---|---|
+|問題の特徴から手法を選ぶ|[技術の入口マップ](algorithms/common-techniques.md)|走査 O(N)、整列 O(N log N)|
+|区間の両端だけを変える|[いもす法](techniques/prefix-sums-and-imos.md)|O(N+Q)|
+|窓を伸ばして、条件違反を取り除く|[しゃくとり](techniques/sliding-window-and-counting.md)|平均 O(N)|
+|更新した葉から根まで値を直す|[セグメント木](algorithms/segment-tree.md)|各 O(log N)|
+|小さい問題の答えを足して次へ進む|[階段DP](learning-notes/03_dp.md)|O(N)|
+|辞退者の票だけ動かして戻す|[ABC483 C](contests/ABC483-C.md)|O(N+M)|
 
 ## 目的と資料の使い方
 
@@ -48,33 +109,33 @@ AtCoderで学んだアルゴリズムや、解けなかった問題から得た�
 
 ## アルゴリズム一覧
 
-|資料|主な内容|
-|---|---|
-|[ソート](algorithms/sorting.md)|sort・sorted・key・複数条件の順位|
-|[動的計画法](algorithms/dynamic-programming.md)|状態・初期条件・遷移・フィボナッチ・ナップサック|
-|[計算量](algorithms/complexity.md)|NとMの違い・二重ループの総処理回数|
-|[セグメント木](algorithms/segment-tree.md)|1点変更・区間最小値・成立する演算|
-|[Union-Find](algorithms/union-find.md)|根同士の結合・標準DSU・成分数・逆順処理・Rollbackの概要|
-|[グラフの典型](algorithms/graph-patterns.md)|トポロジカルソート・Warshall–Floyd・Kruskalの考え方|
-|[木とダブリング](algorithms/tree-and-doubling.md)|K回移動・最小共通祖先LCA・木の距離|
-|[文字列処理](algorithms/string-patterns.md)|標準機能・ランレングス圧縮・Z-algorithm|
+|資料|主な内容|時間の目安|
+|---|---|---|
+|[ソート](algorithms/sorting.md)|sort・sorted・key・複数条件の順位|O(N log N)|
+|[動的計画法](algorithms/dynamic-programming.md)|状態・初期条件・遷移・フィボナッチ・ナップサック|数列 O(N)・容量 W で O(NW)|
+|[計算量](algorithms/complexity.md)|NとMの違い・二重ループの総処理回数|票の総和 O(N+M)|
+|[セグメント木](algorithms/segment-tree.md)|1点変更・区間最小値・成立する演算|各 O(log N)|
+|[Union-Find](algorithms/union-find.md)|根同士の結合・標準DSU・成分数・逆順処理・Rollbackの概要|各償却 O(α(N))|
+|[グラフの典型](algorithms/graph-patterns.md)|トポロジカルソート・Warshall–Floyd・Kruskalの考え方|依存 O(V+E)・全点対 O(V³)|
+|[木とダブリング](algorithms/tree-and-doubling.md)|K回移動・最小共通祖先LCA・木の距離|距離は各 O(log N)|
+|[文字列処理](algorithms/string-patterns.md)|標準機能・ランレングス圧縮・Z-algorithm|圧縮 O(N)・一致 O(N+M)|
 
 詳細解説は既存の[ソート](learning-notes/01_sorting.md)・[DP](learning-notes/03_dp.md)・[計算量](learning-notes/09_complexity.md)を参照します。ほかに[二分探索](learning-notes/02_binary_search.md)・[貪欲法](learning-notes/04_greedy.md)・[グラフ](learning-notes/05_graph.md)・[データ構造](learning-notes/06_data_structures.md)・[数学](learning-notes/07_math.md)・[bit演算](learning-notes/08_bit.md)があります。
 
 ## テクニック一覧
 
-|資料|主な内容|
-|---|---|
-|[最大値と2番目の最大値](techniques/top-two-values.md)|同率を含む上位2要素・1要素の除外|
-|[差分更新](techniques/partial-updates.md)|変更先だけの比較・復元・成立条件|
-|[同点処理](techniques/tie-breaking.md)|タプル比較・min/max/sorted・境界テスト|
-|[累積和・いもす法](techniques/prefix-sums-and-imos.md)|2次元累積和・区間加算の一括処理|
-|[しゃくとり・区間集計](techniques/sliding-window-and-counting.md)|重複禁止の窓・累積和と頻度辞書|
-|[連想配列・集合](techniques/hash-maps-and-sets.md)|dict・Counter・defaultdict・set、出現位置と二分探索|
-|[座標圧縮](techniques/coordinate-compression.md)|順位への変換・元の値への復元・使い分け|
-|[区間マージ](techniques/interval-merging.md)|和集合・被覆長・いもすや貪欲との違い|
-|[1要素を左へ移動した結果の種類数](techniques/count-distinct-left-moves.md)|数え上げ・頻度管理・連続同値の代表化・正規化による重複除去|
-|[任意の目標文字列の部分列カウント](techniques/subsequence-counting.md)|dp[0]=1・接頭辞の方法数・逆順更新で同じ文字の二重使用を防ぐ|
+|資料|主な内容|時間の目安|
+|---|---|---|
+|[最大値と2番目の最大値](techniques/top-two-values.md)|同率を含む上位2要素・1要素の除外|O(N)|
+|[差分更新](techniques/partial-updates.md)|変更先だけの比較・復元・成立条件|O(N+M)|
+|[同点処理](techniques/tie-breaking.md)|タプル比較・min/max/sorted・境界テスト|比較 O(1)|
+|[累積和・いもす法](techniques/prefix-sums-and-imos.md)|2次元累積和・区間加算の一括処理|O(N+Q)|
+|[しゃくとり・区間集計](techniques/sliding-window-and-counting.md)|重複禁止の窓・累積和と頻度辞書|平均 O(N)|
+|[連想配列・集合](techniques/hash-maps-and-sets.md)|dict・Counter・defaultdict・set、出現位置と二分探索|参照 平均 O(1)|
+|[座標圧縮](techniques/coordinate-compression.md)|順位への変換・元の値への復元・使い分け|O(N log N)|
+|[区間マージ](techniques/interval-merging.md)|和集合・被覆長・いもすや貪欲との違い|O(N log N)|
+|[1要素を左へ移動した結果の種類数](techniques/count-distinct-left-moves.md)|数え上げ・頻度管理・連続同値の代表化・正規化による重複除去|O(N)|
+|[任意の目標文字列の部分列カウント](techniques/subsequence-counting.md)|dp[0]=1・接頭辞の方法数・逆順更新で同じ文字の二重使用を防ぐ|O(N・長さP)|
 
 ## コンテスト用の解答ファイルを作る
 
@@ -114,6 +175,8 @@ foreach ($problem in $problems) {
 ### 解答を書いている途中で再実行した場合
 
 すでにある `main.py` はそのまま使われ、`--template basic` を指定していても保存済みの解答は上書きされません。既存の `test/` と `problem.md` もそのまま使われます。未取得のサンプル・問題文は再実行時に取得できます。
+
+<a id="sample-test"></a>
 
 ### サンプルでテストする
 
@@ -158,46 +221,77 @@ CLIから提出できない場合は、ブラウザーで対象問題の提出�
 
 2026年12月20日のABCに向けたクリスマスの練習問題です。問題ページを開いて、まずはヒントを閉じたまま挑戦できます。配点と難易度は独自の想定です。
 
-|自作予想問題|想定配点|独自の難易度目安|
-|---|---|---|
-|[C相当 — Christmas Illumination](contests/predictions/2026-christmas/C.md)|300点|650（茶）|
-|[D相当 — Santa Claus and Snow](contests/predictions/2026-christmas/D.md)|400点|1050（緑）|
+|自作予想問題|想定配点|独自の難易度目安|時間の目安|
+|---|---|---|---|
+|[C相当 — Christmas Illumination](contests/predictions/2026-christmas/C.md)|300点|650（茶）・反転後の最長点灯|O(N+Q)|
+|[D相当 — Santa Claus and Snow](contests/predictions/2026-christmas/D.md)|400点|1050（緑）・移動と配達人数|O(N log N)|
 
 ## コンテスト振り返り一覧
 
-|資料|学んだこと|
-|---|---|
-|[ABC483 C — Second Choice Election](contests/ABC483-C.md)|上位2候補、票の差分更新、全体でO(N+M)となる根拠|
-|[ABC487 B — D/vided by 2](contests/ABC487-B.md)|等比数列、終了判定と更新順、愚直解との比較|
-|[ABC487 C — Melonpan](contests/ABC487-C.md)|食べたマス数の偶奇、座標で訪問済みを管理できる条件|
-|[ABC487 E — D//v//sible](contests/ABC487-E.md)|余りの周期、倍数の個数からK番目を求める二分探索|
-|[C — Move One Card](contests/C-Move-One-Card.md)|最初・最後の不一致fir/finと、区間全体の左右1つずれの判定|
-|[paiza S082 — タイルの敷き詰め](contests/paiza-S082.md)|市松模様の二部グラフ・増加道・反復Hopcroft–Karp|
-|[paiza B178 — 温度分布マップ](contests/paiza-B178.md)|同時更新シミュレーションから多始点BFSへ・0℃と番兵の区別|
-|[paiza B185 — L・O・V・E](contests/paiza-B185.md)|位置の全探索から部分列DPへ・途中の方法数を再利用|
-|[ABC231 C — Counting 2](contests/ABC231-C.md)|ソートだけでなく境界取得を二分探索へ変え、条件を満たす個数を求める|
-|[ABC213 C — Reorder Cards](contests/ABC213-C.md)|空行・空列の削除を、行と列の独立した座標圧縮へ置き換える|
-|[ABC284 C — Count Connected Components](contests/ABC284-C.md)|根の種類と結合成功回数から連結成分数を管理する|
-|[ABC304 C — Virus](contests/ABC304-C.md)|距離条件で辺をその場で作り、二次感染以降もBFSでたどる|
-|[ABC240 C — Jumping Takahashi](contests/ABC240-C.md)|ジャンプ回数と位置を状態へ統合し、更新前後を分けるDP|
+[大会別に全件を見る](catalog/reviews.md)と、以前の問題別の振り返りもまとめて開けます。新しい記録は[記入欄](learning-notes/retry.md#template)を使えます。
+
+<!-- reviews:start -->
+
+|問題|時間|主な内容|振り返り|
+|---|---|---|---|
+|[ABC489 C　Meeting Room Reservation](contests/ABC489-C.md)|全室走査 O(NQ) → 半開区間・二分探索 O(N log N + Q log N)|会議中ずっと空いている部屋の数|[ABC489　振り返り](contests/ABC489.md)|
+|[ABC489 D　Christmas Wish Exchange](contests/ABC489-D.md)|全配布 平均 O(N·2^N) → 再集計 O(N²) → 関数グラフ・入次数 O(N)|希望どおり交換できる最大人数|[ABC489　振り返り](contests/ABC489.md)|
+|[ABC487 B　D/vided by 2](contests/ABC487-B.md)|逐次加算 O(1)（最大8枚） → 等比数列 O(1)（最大8枚）|満足度が目標以上になる最初の枚数|[ABC487　振り返り](catalog/reviews.md#abc487-review)|
+|[ABC487 C　Melonpan](contests/ABC487-C.md)|O(N²)|端から端まで食べる最小マス数|[ABC487　振り返り](catalog/reviews.md#abc487-review)|
+|[ABC487 E　D//v//sible](contests/ABC487-E.md)|O(A+B+log(pK))|A の倍数で B の倍数でない K 番目の桁数|[ABC487　振り返り](catalog/reviews.md#abc487-review)|
+|[ABC484 C　Move One Card](contests/C-Move-One-Card.md)|O(N)|AをBにできるか|[ABC484　振り返り](catalog/reviews.md#abc484-review)|
+|[ABC483 C　Second Choice Election](contests/ABC483-C.md)|O(N+M)|候補ごとの当選者|[ABC483　振り返り](catalog/reviews.md#abc483-review)|
+|[ABC304 C　Virus](contests/ABC304-C.md)|O(N²)|最後に感染した人の判定|[ABC304　振り返り](catalog/reviews.md#abc304-review)|
+|[ABC284 C　Count Connected Components](contests/ABC284-C.md)|DFS/BFS O(N+M) → Union-Find O(N+M α(N))|連結成分の数|[ABC284　振り返り](catalog/reviews.md#abc284-review)|
+|[ABC240 C　Jumping Takahashi](contests/ABC240-C.md)|二択の列挙 O(2^N) → 集合で到達位置だけ保持 平均 O(Σ 到達数) → 到達可能性DP O(NX)|ちょうどXに着けるか|[ABC240　振り返り](catalog/reviews.md#abc240-review)|
+|[ABC231 C　Counting 2](contests/ABC231-C.md)|毎回走査 O(NQ) → ソート・二分探索 O((N+Q) log N)|指定値以上の人数|[ABC231　振り返り](catalog/reviews.md#abc231-review)|
+|[ABC213 C　Reorder Cards](contests/ABC213-C.md)|O(N log N)|残った座標を元の順で出す|[ABC213　振り返り](catalog/reviews.md#abc213-review)|
+|[paiza B178　温度分布マップ](contests/paiza-B178.md)|同時更新 O(NM(N+M)) → 多始点BFS O(NM)|各マスの確定温度|[paiza　振り返り](catalog/reviews.md#paiza-review)|
+|[paiza B185　L・O・V・E](contests/paiza-B185.md)|位置の全探索 O(N⁴) → 部分列DP O(N)|位置の選び方の総数|[paiza　振り返り](catalog/reviews.md#paiza-review)|
+|[paiza S082　タイルの敷き詰め](contests/paiza-S082.md)|O(HW√(HW))|重ならない最大配置|[paiza　振り返り](catalog/reviews.md#paiza-review)|
+
+<!-- reviews:end -->
 
 ## 今後の追加方法
 
-1. `contests/ABCxxx-X.md` に、問題概要・制約・当時の方針・不足していた考え方・正解法と計算量・解答例・正しさ・境界条件・学び・関連リンクを記録します。
-2. 公式問題文を確認し、提出コードがなければ推測で再現しません。ユーザー共有の本文などを用いた場合は出典と確認範囲を明記します。
-3. 再利用できる知識は既存の `algorithms/`・`techniques/`・`learning-notes/` を探して追記し、同じ解説の重複を避けます。
-4. 問題記録と技術資料を相互リンクし、この目次にも追加します。コードを単独で実行し、同点・最小入力などを検証します。
-5. [困りごと索引](problem-solving-index.md)の既存の行へ教材を対応付け、該当する困りごとがない場合は行を追加します。新規教材には索引への戻りリンクも付けます。
-6. 新しいファイルを作った場合は、`mkdocs.yml` の `nav` にも追加します。載せ忘れやリンク切れはサイトのビルドで失敗として検出されます。
+1. [既存の目録](catalog/problems.md)を検索。`contests/ABCxxx-X.md` に要約・制約・最初の試行・反例・改善・正しさ・計算量・独立して動く解答例を書く。参照元と確認範囲を明記し、提出や本番の感想は記録がある場合に限る。
+2. [困りごと索引](problem-solving-index.md)の対応する行に具体的な一手と相対リンクを追加。教材から索引へ戻れるようにして、既存の解説も活用する。新規ページは `mkdocs.yml` の nav に加える。
+3. `scripts/library/` の目録に1回登録する。例えば ABC489 C の実際のレコードは `problems.py` の `problem("abc489-c", ...)`。状況、目的、手法、時間、空間、最初の一手、注意点の順に指定する。比較用の遅い解は `alternatives`、最後に主要解が並ぶ。`aliases="会議 空室"` のように編集用の別名を空白で区切り、`related` は既存IDで結ぶ。大会の振り返りは `reviews.py` に見出しを作り、問題側の `review` にそのIDを入れる。
+4. Python操作は `operations.py` の該当する group に一つ登録。`op("extend", ...)` が入出力付きの実例。次は新規追加時の書式例（例のIDは未登録）。引数・戻り値・変更・時間・空間・失敗例・関連IDまで書く。
+
+```python
+op("reverse", "list.reverse()", "元の列を反転",
+   "a = [1, 2]\na.reverse()\nprint(a)", "[2, 1]", "引数なし", "None",
+   "元のリストを変更", "O(N)", "O(1)", "戻り値を代入しない", "abc484-c", "逆順")
+```
+
+例えば過去問を1件加える書式は次の通り。`practice.py` の既存レコードを書き換える場合も、IDは1か所に保つ。
+
+```python
+problem("abc088-b", "Card Game for Two", "交互にカードを取る", "最適な得点差",
+        "降順ソート", "O(N log N)", "O(N)／O(N)", "交互に足し引き", "最後の1枚に注意",
+        related="sort", aliases="カード 交互")
+```
+
+`catalog/` と `python/`、このページの catalog・reviews マーカー内は自動生成。本文はマーカーの外を編集する。生成した Markdown は Git 管理に含める。検索データと公開用コピーは `build/` にだけ出力する。公開用コピーにはローカルの `problem.md` や追加の解答フォルダを含めない。
 
 ## サイトで読む
 
-`main` に反映すると、GitHub Actions が教材を [GitHub Pages](https://tokimeki-marinosuke.github.io/atcoder-lib/) へ公開します。図・検索・左側の目次付きで読めます。
+VS Code では `Ctrl+Shift+P` → `Tasks: Run Task` → `教材: サイトをプレビュー`。起動後に [トップ](http://127.0.0.1:8000/atcoder-lib/) を開き、たとえば「会議」で検索する。環境に MkDocs がないときは下のインストール行を実行する。プロジェクト内だけに入れる場合は `python -m pip install --target build/deps -r requirements-docs.txt` でこのタスクから使える。
 
-手元で確認するときは、`pip install -r requirements-docs.txt` の後、リポジトリ直下で `bash scripts/build_site.sh serve` を実行し、`http://127.0.0.1:8000` を開きます。
+リポジトリ直下で実行。Python 3.11 以降を想定。生成・検査・単体テストは標準ライブラリのみ。Windows では VS Code のタスク実行から `教材: 一覧を生成` と `教材: 検査とテスト` も使える。`Ctrl+Shift+B` は引き続き解答のサンプルテスト。
 
-各Pythonコードブロックは独立したプログラムです。入力を読む例は `python3 main.py < input.txt` で実行できます。固定データを含む例は `python3 main.py` で実行してください。
+```powershell
+python -X utf8 scripts/catalog.py
+python -X utf8 scripts/catalog.py --check
+python -X utf8 -m unittest discover -s tests
+python -m pip install -r requirements-docs.txt
+python -X utf8 scripts/build_site.py
+python -X utf8 scripts/build_site.py serve
+```
 
-計算量や式は、数式表示の機能がない画面でも読める通常の文字で記載しています。長い式はテキスト欄に分け、特殊な記号には本文で意味を補足します。
+[ローカルのプレビュー](http://127.0.0.1:8000/atcoder-lib/)を開く。終了は Ctrl+C。教材の元ファイルを変更したら再生成し、プレビューを再起動する。Git Bash・CI は `bash scripts/build_site.sh`、プレビューは末尾に `serve`。`main` 反映時は既存の GitHub Actions が [GitHub Pages](https://tokimeki-marinosuke.github.io/atcoder-lib/) に公開する。
 
-今回追加した頻出技術のコード例と参照解との比較は、リポジトリ直下で `python3 -m unittest discover -s tests -v` を実行すると再検証できます。外部パッケージは不要です。
+サイトのトップでは教材の検索と条件の絞り込みができる。全文を探すときはヘッダーの MkDocs 検索を使う。JS が使えないときも各一覧のリンクから読める。コード例は独立して実行し、入力が必要なものは入力例を渡す。
+
+ブラウザ検査は任意。Chrome と Python の Playwright を利用できる環境で、ビルド後に `python -X utf8 scripts/check_site.py` を実行する。テスト専用のローカルサーバーは検査終了時に停止する。コピーは選択されたコードを確認し、OS のクリップボードには書き込まない。

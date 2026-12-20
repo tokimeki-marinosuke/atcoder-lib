@@ -1,5 +1,9 @@
 # 文字列処理：標準機能・ランレングス・Z-algorithm
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：文字をひとまとめにする／同じパターンを見つける
 
 同じ文字の連続はランレングス圧縮、パターンの全出現はZ-algorithmというように、目的を分けます。
@@ -12,13 +16,19 @@ flowchart TD
     C --> E["ababa 内の aba → 0・2<br/>Z-algorithm"]
 ```
 
+<a id="lesson-example"></a>
+
 ## まず使うPythonの機能
 
 `s.startswith(t)`、`s.endswith(t)`、`s.find(t)`、`t in s`、`s.count(t)`などを使えます。`count`は**重ならない**出現を数えるため、`'aaaa'.count('aa')`は2であり3ではありません。スライス` s[l:r] `は長さKに応じたO(K)時間・空間を使います。ループで巨大な文字列を何度も連結するより、listへためて`''.join(parts)`で結合します。`collections.Counter`は文字ごとの頻度にも使えます。
 
+<a id="rle"></a>
+
 ## ランレングス圧縮
 
 連続して同じ文字が続く区間を「文字・回数」にまとめます。区間単位の条件や、隣接した同文字の処理に適します。長さNを1回走査し時間O(N)、出力込み空間O(N)です。
+
+<a id="demo-string-patterns-rle"></a>
 
 ## 同じ文字の連続をまとめる
 
@@ -51,11 +61,15 @@ c 1
 a 3
 ```
 
+<a id="z"></a>
+
 ## Z-algorithmの仕組み
 
 Z[i]は「文字列全体の先頭」と「iからの接尾辞」の最長共通接頭辞の長さです。既に先頭と一致すると分かっている最も右まで届く区間 `[left,right)` を保持します。iがその中なら `Z[i-left]` を区間内で再利用し、区間外だけ直接比較します。rightが全体でN回しか進まないため、時間O(N)、空間O(N)です。
 
 パターンpの全文字列t内での出現を探すには `p + 区切り + t` のZ配列を作り、Z値がlen(p)以上の場所を探します。区切りは入力に現れないものが必要です。
+
+<a id="demo-string-patterns-z"></a>
 
 ## パターンの全出現位置
 
@@ -98,6 +112,8 @@ ababa
 ```text
 0 2
 ```
+
+<a id="lesson-trap"></a>
 
 ## 注意点・次に学ぶこと
 

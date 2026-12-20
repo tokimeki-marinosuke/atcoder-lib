@@ -1,5 +1,9 @@
 # 累積和・いもす法：区間をまとめて処理する
 
+[基本から](#lesson-start) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：区間の全要素ではなく、両端だけを変える
 
 いもす法で、長さ5の配列の添字1〜3（半開区間[1,4)）に2を足す例です。
@@ -21,6 +25,10 @@ flowchart TD
 |加算と問い合わせが交互にある|Fenwick木・セグメント木|通常各O(log N)|O(N)|
 
 区間は原則として半開区間 `[l,r)` に統一します。空区間はl=r、長さはr-lです。累積和の基本コードは[既存の計算量ノート](../learning-notes/09_complexity.md)、更新が交互にある場合は[Fenwick木](../learning-notes/06_data_structures.md)・[セグメント木](../algorithms/segment-tree.md)を参照してください。
+
+<a id="prefix"></a>
+
+<a id="demo-prefix-sums-and-imos-prefix"></a>
 
 ## 1次元累積和：区間和を引き算にする
 
@@ -67,9 +75,13 @@ for _ in range(q):
 
 [非負数の累積和＋二分探索](../learning-notes/02_binary_search.md)で予算内の接頭辞の最大長を探せます。[累積和＋辞書](sliding-window-and-counting.md)なら負数ありの区間和一致も数えられます。[学習順](../learning-notes/brown-to-green.md)も参照してください。
 
+<a id="imos"></a>
+
 ## いもす法の仕組み
 
 `[l,r)`へxを加算する代わりに、差分配列のlへ+x、rへ-xを置きます。最後に左から累積するとlから増え、rで元に戻るため、全要素を各操作で更新せずに済みます。端点r=Nも記録できるようN+1個用意します。
+
+<a id="demo-prefix-sums-and-imos-imos"></a>
 
 ## 区間加算の一括処理
 
@@ -107,6 +119,8 @@ print(*answer)
 2 2 3 1 1
 ```
 
+<a id="rectangle"></a>
+
 ## 2次元累積和の仕組み
 
 `s[r][c]` を左上 `[0,r) × [0,c)` の和とすると、上と左を足して重複した左上を引きます。
@@ -116,6 +130,8 @@ s[r+1][c+1]=a[r][c]+s[r][c+1]+s[r+1][c]-s[r][c]
 ```
 
 長方形も包除原理で4か所だけ参照します。
+
+<a id="demo-prefix-sums-and-imos-rectangle"></a>
 
 ## 長方形の和
 
@@ -155,6 +171,8 @@ for _ in range(q):
 1
 0
 ```
+
+<a id="lesson-trap"></a>
 
 ## 注意点と応用
 

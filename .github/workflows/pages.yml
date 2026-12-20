@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-docs.txt
+      - run: python -X utf8 -m unittest discover -s tests
       - run: bash scripts/build_site.sh
       - uses: actions/upload-pages-artifact@v4
         with:

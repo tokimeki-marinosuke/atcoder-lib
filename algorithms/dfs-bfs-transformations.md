@@ -1,6 +1,10 @@
 # DFS・BFSのコード変形帳：どの行を、なぜ変えるか
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 完成コードは[基礎](../learning-notes/05_graph.md)・[実践](dfs-bfs-patterns.md)・[発展](dfs-bfs-advanced.md)・[状態BFS](dfs-bfs-states.md)・[マッチング](bipartite-matching.md)に置き、このページは**変更箇所の比較**に集中します。下のdiffは差分の抜粋で、単独実行するプログラムではありません。`-`は変更前、`+`は変更後です。
+
+<a id="lesson-start"></a>
 
 ## 0. まず変える場所を5つに分ける
 
@@ -189,7 +193,11 @@ current != -1 の間、経路へ追加して current = prev[current]
 
 初期値は未到達を無限大にし、取り出し側も(登録時距離,頂点)へ合わせます。古い候補を捨てる処理まで含めた[完成例](dfs-bfs-states.md#zero-one)を確認してください。
 
+<a id="lesson-example"></a>
+
 ## 演習
+
+<a id="drill-dfs-bfs-transformations-key-state"></a>
 
 **Level 3：鍵付きBFSに経路復元を追加すると、prevの次元と値は何にする？**
 

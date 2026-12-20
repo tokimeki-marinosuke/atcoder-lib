@@ -1,5 +1,9 @@
 # ソート：順序と比較条件を明確にする
 
+[基本から](#lesson-start) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：並び順を決めて、比較しやすくする
 
 得票数が多い順、同票なら番号が小さい順に整理します。
@@ -22,6 +26,8 @@ flowchart LR
 |`sorted(a, key=...)`|各要素から作ったキーで比較|新しいリスト|
 
 N要素の時間は最悪 `O(N log N)`、組込みソートの追加空間は最悪 `O(N)`。`sort()`でも追加空間は定数ではありません。キーの計算・比較を定数時間とする見積もりです。
+
+<a id="demo-sorting-sort"></a>
 
 ## 複数条件をタプルにする
 

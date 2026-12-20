@@ -1,8 +1,12 @@
 # DFS・BFS実践編：到達・成分・グリッド・経路・複数始点
 
+[基本から](#lesson-start) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [基礎の動作](../learning-notes/05_graph.md)を踏まえ、毎節「問題文 → 頂点と辺 → 目的 → 変える行」の順で読みます。未到達・壁・始点と終点の一致を先に考えましょう。以降、グラフの番号は0始まりです。
 
 <a id="reachability"></a>
+
+<a id="lesson-start"></a>
 
 ## 1. 到達可能性判定
 
@@ -14,6 +18,8 @@ flowchart LR
     B --> C["3: 目標"]
     D["2: つながらない"]
 ```
+
+<a id="demo-dfs-bfs-patterns-reachability"></a>
 
 ### 始点0からV-1へ行けるか
 
@@ -61,6 +67,8 @@ Yes
 
 **間違い・変形**：印を取り出し時に付けると同じ頂点を何度も積みがちです。経路の最短性は保証しません。最小手数が必要になればキューとdistへ変えます。[変形比較](dfs-bfs-transformations.md)で確認できます。
 
+<a id="drill-dfs-bfs-patterns-reachability"></a>
+
 **Level 1：V=1、E=0なら、0からV-1への答えは？**
 
 <details markdown="1">
@@ -90,6 +98,8 @@ flowchart LR
     D["3"] --- E["4"]
     F["5: 孤立頂点も1成分"]
 ```
+
+<a id="demo-dfs-bfs-patterns-components"></a>
 
 ### 全頂点を外側で確認する
 
@@ -141,6 +151,8 @@ print(components)
 
 **間違い・変形**：有向グラフで片方向へ行ける範囲を数えても、強連結成分にはなりません。辺が次々に追加される連結判定ならUnion-Findを検討します。グリッドの島なら、頂点一覧の代わりに全座標を外側で見ます。
 
+<a id="drill-dfs-bfs-patterns-components"></a>
+
 **Level 2：全ての頂点が孤立していたら、成分数は？**
 
 <details markdown="1">
@@ -172,6 +184,8 @@ flowchart LR
     C --> G["G=(1,2)"]
     X["壁(0,2)へは辺なし"]
 ```
+
+<a id="demo-dfs-bfs-patterns-grid"></a>
 
 ### 壁のある座標の到達判定
 
@@ -225,6 +239,8 @@ Yes
 
 **間違い・変形**：壁は頂点として探索しません。斜めが許されるなら方向の組を追加し、有向の矢印マスなら現在マスの許す向きだけ生成します。最短距離はこのDFSでは求まらず、distとdequeへ変えます。島数は節2の外側ループを全座標に変えます。
 
+<a id="drill-dfs-bfs-patterns-grid"></a>
+
 **Level 3：この例で(1,1)も壁になった場合、Gへ行ける？**
 
 <details markdown="1">
@@ -254,6 +270,8 @@ flowchart LR
     C --> D["3: 距離3、親2"]
     D -.->|"復元では親を逆にたどる"| C
 ```
+
+<a id="demo-dfs-bfs-patterns-path"></a>
 
 ### 最短経路を1つ復元する
 
@@ -314,6 +332,8 @@ else:
 
 **間違い・変形**：未到達の目標から復元しないでください。再訪問でprevを上書きすると最短経路の親ではなくなる可能性があります。全ての最短経路を数えたい場合は、同じ最短距離に到達したときの方法数を別に足す必要があり、親1個の保存とは別の目的です。
 
+<a id="drill-dfs-bfs-patterns-path"></a>
+
 **Level 2：V=1の復元では経路と距離はどうなる？**
 
 <details markdown="1">
@@ -343,6 +363,8 @@ flowchart LR
     E["4: 始点、距離0"] --> D["3: 距離1"]
     D --> C
 ```
+
+<a id="demo-dfs-bfs-patterns-multi-source"></a>
 
 ### 最寄りの始点からの距離
 
@@ -399,6 +421,8 @@ print(*dist)
 ### 同時更新との接続：確定時刻と値を分ける
 
 [paiza B178：温度分布マップ](../contests/paiza-B178.md)では、正しい2配列シミュレーションを基準に、多始点BFSで各マスの確定する反復番号を求めます。温度計算は距離の小さい順に行い、**自分より前の反復に確定した隣接値だけ**を参照します。同じ距離でも既に値が代入されていることがあるため、「代入済みだから使う」では同時更新になりません。
+
+<a id="drill-dfs-bfs-patterns-multi-source"></a>
 
 **Level 3：始点が0と4ではなく1と3なら、距離一覧は？**
 

@@ -1,8 +1,12 @@
 # 状態を持つBFSと0-1 BFS：何を別の頂点にするか
 
+[基本から](#lesson-start) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [グラフへの変換](dfs-bfs-modeling.md)で考えた「今後の行動に必要な情報」を、そのままdistの添字にします。座標以外の情報があるからといって、BFSそのものが別物になるわけではありません。**状態と遷移の定義を変更する**のが中心です。
 
 <a id="key-state"></a>
+
+<a id="lesson-start"></a>
 
 ## 6. 状態を持つBFS：位置＋鍵
 
@@ -15,6 +19,8 @@ flowchart LR
     C --> D["扉A<br/>距離5"]
     D --> E["G<br/>距離6"]
 ```
+
+<a id="demo-dfs-bfs-states-key-state"></a>
 
 ### 鍵を取って同じ位置へ戻る
 
@@ -81,6 +87,8 @@ a.SAG
 
 **応用**：鍵k種類はbitmaskで2^k通り。鍵が消費される、再取得できない、拾った鍵によって別のマスが変わるなら、必要な状態も変わります。状態数の積を先に計算してください。
 
+<a id="drill-dfs-bfs-states-key-state"></a>
+
 **Level 3：distをH×Wへ戻すと、この入力で何を見落とす？**
 
 <details markdown="1">
@@ -110,6 +118,8 @@ flowchart LR
     C -->|"コスト0"| B
     B --> D["1の距離は0へ改善<br/>初回発見だけでは確定しない"]
 ```
+
+<a id="demo-dfs-bfs-states-zero-one"></a>
 
 ### 距離が改善されたら再登録する
 
@@ -166,6 +176,8 @@ print(*(d if d != inf else -1 for d in dist))
 
 **間違い・応用**：コスト2や負の辺を混ぜたらこのdequeの順序は保てません。一般の非負コストならDijkstraへ。0で何度も戻れる閉路があっても、`nd < dist[y]` という厳密な改善だけを登録するので無限には回りません。
 
+<a id="drill-dfs-bfs-states-zero-one"></a>
+
 **Level 4：同じ距離への遷移も全て再登録すると何が起きる？**
 
 <details markdown="1">
@@ -193,6 +205,8 @@ flowchart TD
     A["同じマス・右向き"] -->|"右へ直進0"| B["次のマス・右向き"]
     C["同じマス・上向き"] -->|"右へ変更1"| B
 ```
+
+<a id="demo-dfs-bfs-states-direction"></a>
 
 ### 向きまで持つ0-1 BFS
 
@@ -256,6 +270,8 @@ S#G
 **処理順**：例では下→右→右→上。最初の下向きは0回、右へ変えて1回、上へ変えて2回です。右へ向かって同じマスへ到達した状態と、上向きで到達した状態を同一視しません。
 
 **間違い・変形**：開始時の向きが指定される問題なら4個ではなくその向き1個を初期化します。90度ごとに1、反転は2という定義ならコストが0/1だけではなくなり、そのままでは使えません。移動回数と曲がる回数の両方を最適化する問題も、目的の優先順位から別に設計します。
+
+<a id="drill-dfs-bfs-states-direction"></a>
 
 **Level 4：1行のS..Gで方向変更回数は何回？歩数とは同じ？**
 

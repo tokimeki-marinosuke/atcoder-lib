@@ -1,5 +1,9 @@
 # 二分探索
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：条件の境界へ向けて、探索範囲を半分にする
 
 xの2乗が10以上となる最小の非負整数xを探す例です。成立・不成立が一方向にだけ変わることが前提です。
@@ -16,6 +20,8 @@ flowchart LR
 探索範囲を半分ずつ縮めます。整列済み配列の値の位置、条件を満たす最小値・最大値を求めるときに使います。答えを二分探索するには、判定結果が「偽→真」など一方向にだけ変化する単調性が必要です。
 
 `bisect_left(a, x)` はx以上の最初の位置、`bisect_right(a, x)` はxより大きい最初の位置です。該当位置がなければlen(a)。重複の個数は両者の差です。前提となる[ソート](01_sorting.md)は別途必要です。
+
+<a id="demo-02-binary-search-binary"></a>
 
 ### bisectで範囲と個数を調べる
 
@@ -44,6 +50,8 @@ print(l, r, r - l)  # 添字は0始まり、範囲は[l, r)
 ```text
 1 4 3
 ```
+
+<a id="demo-02-binary-search-answer-search"></a>
 
 ### 答えを二分探索する
 
@@ -75,6 +83,8 @@ print(hi)
 
 ## bisectの4つの境界
 
+[Python辞典の部分範囲と存在確認](../python/bisect.md#py-bisect-right)は1回 O(log N)。[ABC489 C](../contests/ABC489-C.md) では2本の境界検索で半開区間の空室数を求めます。
+
 昇順配列aに対し、次の位置を使います。前者は挿入位置なので、0からlen(a)までを取り得ます。
 
 |欲しいもの|式|配列を参照する前の確認|
@@ -85,6 +95,8 @@ print(hi)
 |x以下の最後の位置|`bisect_right(a,x)-1`|位置 >= 0|
 
 `a=[1,3,3,7]`、x=3なら、leftは1、rightは3。同値は `[1,3)` の2個です。`a[-1]`はエラーにならず末尾を読むため、負の位置を見逃さないようにします。
+
+<a id="demo-02-binary-search-nearest"></a>
 
 ## ソート＋二分探索：最も近い値
 
@@ -124,6 +136,8 @@ for _ in range(q):
 10
 3
 ```
+
+<a id="demo-02-binary-search-budget"></a>
 
 ## 累積和＋二分探索：予算内の最大個数
 
@@ -173,17 +187,25 @@ for _ in range(q):
 
 答えの二分探索を自作するときは、lo/hiの成立・不成立、端点が答えになるケース、単調性、判定1回の計算量を先に確認しましょう。[茶色→緑色の学習順](brown-to-green.md)では、この順で組み合わせを練習します。
 
+<a id="lesson-trap"></a>
+
 ## 注意点
 
 探索開始時の境界が本当に成立・不成立か確認します。配列長0や全要素同じ場合、探索値が最大値より大きい場合も確認しましょう。bisectの戻り値で配列を読む前に範囲を確認します。`insort` は位置探索こそ`O(log N)`ですが要素移動で`O(N)`です。浮動小数点の探索は整数の終了条件を流用せず、回数や誤差を定めます。
 
 [DPのLIS](03_dp.md)でもbisectを利用します。
 
+<a id="lesson-example"></a>
+
 ## 練習問題
 
 [ABC231 Cの学習記録](../contests/ABC231-C.md)では、ソート後も線形探索してTLEになった点から、境界取得へ切り替える理由を説明しています。x以上の個数は `len(A)-bisect_left(A,x)`。4種類の比較条件の個数と、累積和を組み合わせた合計の取得も確認できます。
 
+<a id="practice-abc146-c"></a>
+
 - [abc146_c：予算以内の最大整数を二分探索](https://atcoder.jp/contests/abc146/tasks/abc146_c)
+<a id="practice-abc061-c"></a>
+
 - [abc061_c：ソートと累積個数で順位を探す](https://atcoder.jp/contests/abc061/tasks/abc061_c)
 
 [目次へ](README.md)

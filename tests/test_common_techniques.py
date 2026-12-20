@@ -53,7 +53,8 @@ class CommonTechniquesTests(unittest.TestCase):
 
     def test_markdown_links(self):
         for page in ROOT.rglob('*.md'):
-            if '.git' in page.parts:
+            # 公開用コピー・インストール済み依存・個人の取得した問題文は教材ではない。
+            if page.relative_to(ROOT).parts[0] in {'.git', 'build', 'solutions'}:
                 continue
             for target in re.findall(r'\]\(([^)]+)\)', page.read_text()):
                 if not target.startswith(('http:', 'https:', '#')):

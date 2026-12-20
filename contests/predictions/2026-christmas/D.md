@@ -3,9 +3,13 @@
 > **自作・非公式｜AtCoder Beginner Contest クリスマス予想問題**
 > クリスマスを題材にした練習用のオリジナル問題です。AtCoderの公式過去問ではありません。問題区分・配点・難易度は作問時の想定です。
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [計算量](#lesson-cost) · [過去問](../../../catalog/problems.md) · [Python](../../../catalog/python.md) · [困りごと索引](../../../problem-solving-index.md)
+
 2026年12月20日のABCに向けた「クリスマスならイルミネーションでいもす法が出そう」という学習者の予想をきっかけに、ChatGPTとの対話で作った問題です。
 
 想定400点 / 独自の難易度目安1050（緑） / 想定時間制限2秒 / メモリ制限1024 MiB
+
+<a id="lesson-start"></a>
 
 ## 問題文
 
@@ -40,6 +44,8 @@ X_N P_N
 喜ばせられる子供の人数の最大値を1行に出力せよ。
 
 ## 入出力例
+
+<a id="lesson-example"></a>
 
 ### 入力例1
 
@@ -201,6 +207,8 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+<a id="lesson-cost"></a>
 
 ### 6. 計算量
 

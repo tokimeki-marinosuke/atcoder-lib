@@ -1,8 +1,12 @@
 # ABC240 C — Jumping Takahashi：同じ回数・同じ位置をまとめるDP
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [計算量](#lesson-cost) · [失敗例](#lesson-trap) · [過去問](../catalog/problems.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [問題ページ：ABC240 C — Jumping Takahashi](https://atcoder.jp/contests/abc240/tasks/abc240_c)
 
 題名・URL・学習時のつまずきはユーザー共有の指示書に基づきます。公式本文への接続は環境の制限で拒否されたため、未確認の数値制約や公式サンプルは記載しません。以下の入力例は教材用の自作例です。
+
+<a id="lesson-start"></a>
 
 ## 概要・使いどころ・判断
 
@@ -26,6 +30,8 @@
 |j|現在位置|
 |DP[j]|i回を終えた位置jへの到達可否|
 |nextDP[j]|i+1回を終えた位置jへの到達可否|
+
+<a id="lesson-trap"></a>
 
 ## 今回のつまずき1：同じ配列を前から更新
 
@@ -57,6 +63,8 @@ flowchart LR
     A["DP: i回後の全状態<br/>読み取り専用"] --> B["jを全て調べ<br/>nextDPへ書き込む"]
     B --> C["内側のループ終了後だけ<br/>DP = nextDP"]
 ```
+
+<a id="lesson-example"></a>
 
 ## 最小限のPython実装
 
@@ -145,6 +153,8 @@ print('Yes' if X in reachable else 'No')
 ```text
 Yes
 ```
+
+<a id="lesson-cost"></a>
 
 ## 計算量・更新方向・応用
 

@@ -1,6 +1,10 @@
 # GitHub Pages 用のサイト設定（MkDocs Material）
 # 教材のMarkdownは build/docs へコピーしてからビルドする（README「サイトで読む」参照）。
 site_name: atcoder-lib
+extra_css:
+  - assets/library.css
+extra_javascript:
+  - assets/library.js
 site_description: AtCoderで問題を解くときに役立つ知識詰め合わせセット（Python 3）
 site_url: https://tokimeki-marinosuke.github.io/atcoder-lib/
 repo_url: https://github.com/tokimeki-marinosuke/atcoder-lib
@@ -12,6 +16,8 @@ site_dir: build/site
 
 theme:
   name: material
+  custom_dir: web/overrides
+  font: false
   language: ja
   features:
     - navigation.sections
@@ -60,7 +66,26 @@ validation:
 
 nav:
   - トップ: README.md
+  - 過去問を探す: catalog/problems.md
+  - Pythonの書き方: catalog/python.md
+  - 計算量から探す: learning-notes/cost.md
   - 困りごと索引: problem-solving-index.md
+  - 解法名から探す: catalog/methods.md
+  - 大会別の振り返り: catalog/reviews.md
+  - 基本から練習する: learning-notes/basics.md
+  - WA・TLE・REを直す: learning-notes/debug.md
+  - 練習と再挑戦:
+      - 問題別の最初の一手: catalog/notes.md
+      - 条件を変えてDPを作る: learning-notes/dp-practice.md
+      - 解答を隠して再挑戦: learning-notes/retry.md
+      - 旧教材の対応表: catalog/migration.md
+  - Python辞典:
+      - 入出力とループ: python/input.md
+      - リスト・文字列: python/lists.md
+      - 辞書と集合: python/dict.md
+      - 二分探索・ソート: python/bisect.md
+      - 標準ライブラリ: python/tools.md
+      - 数と集計: python/numbers.md
   - DFS・BFS実践コース:
       - 学習順序とLevel別演習: learning-notes/graph-search-roadmap.md
       - 問題文からグラフへ: algorithms/dfs-bfs-modeling.md
@@ -95,6 +120,11 @@ nav:
       - 自作予想D — Santa Claus and Snow: contests/predictions/2026-christmas/D.md
   - コンテスト振り返り:
       - AtCoder:
+          - ABC489・本番と次の一手: contests/ABC489.md
+          - ABC489 C・会議室の予約: contests/ABC489-C.md
+          - ABC489 D・プレゼント交換: contests/ABC489-D.md
+          - ABC488 D・部屋の一斉移動: contests/ABC488-D.md
+          - ABC484 C・カードの移動: contests/C-Move-One-Card.md
           - ABC487 B・等比数列: contests/ABC487-B.md
           - ABC487 C・偶奇とBFS: contests/ABC487-C.md
           - ABC487 E・余りの周期: contests/ABC487-E.md
@@ -105,11 +135,10 @@ nav:
           - ABC231 C・人数の集計: contests/ABC231-C.md
           - ABC213 C・座標圧縮: contests/ABC213-C.md
       - paiza:
+          - 仕事のスケジューリング: contests/paiza-scheduling.md
           - S082・タイル敷き詰め: contests/paiza-S082.md
           - B185・部分列の数: contests/paiza-B185.md
           - B178・温度分布: contests/paiza-B178.md
-      - その他:
-          - C・カードの移動: contests/C-Move-One-Card.md
   - 学習ノート:
       - learning-notes/README.md
       - 茶色から緑色を目指す: learning-notes/brown-to-green.md

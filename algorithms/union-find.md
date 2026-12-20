@@ -1,6 +1,10 @@
 # Union-Find：根を結び、グループを管理する
 
+[基本から](#lesson-start) · [計算量](#lesson-cost) · [失敗例](#lesson-trap) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 代表例は[ABC284 C — Count Connected Components](../contests/ABC284-C.md)。既存の[データ構造ノート](../learning-notes/06_data_structures.md)の基本コードを削除せず、このページで根・サイズ・成分数・削除への応用を詳しく扱います。
+
+<a id="lesson-start"></a>
 
 ## 概要・使いどころ・見抜き方
 
@@ -13,6 +17,8 @@
 |same(x,y)|同じ根かどうか|
 |size(x)|xの根が管理するグループ人数|
 |group_count|現在のグループ数。成功した結合だけ1減らす|
+
+<a id="lesson-trap"></a>
 
 ## 今回のつまずき：parent[x] = yではグループを壊す
 
@@ -42,6 +48,8 @@ flowchart TD
 Union by Sizeは小さいグループの根を大きいグループの根へ付けます。併合先の人数は少なくとも倍になるため、圧縮前でも高さがO(log N)に抑えられます。Union by Rankは人数の代わりに木の高さの上界rankを用い、同rank同士を結ぶときだけrankを増やす別の方針です。圧縮後のrankは現在の正確な高さではありません。
 
 以下の標準テンプレートは**経路圧縮＋サイズ併合**を採用し、findは反復なので再帰上限へ依存しません。
+
+<a id="demo-union-find-dsu"></a>
 
 ### 標準DSUと連結成分数
 
@@ -125,6 +133,8 @@ print(len(groups))
 
 `set(uf.parent)`では、まだ圧縮されていない途中の親も混ざるので、根の集合とは限りません。全頂点にfindを使います。group_countは結合成功時だけ減らすため、既に同じグループへの辺で減らし過ぎません。
 
+<a id="lesson-cost"></a>
+
 ## 時間・空間とBFS/DFSとの使い分け
 
 経路圧縮＋サイズ併合で、各操作は償却O(α(N))。αは逆アッカーマン関数という非常にゆっくり増える関数で、競技プログラミングではほぼ定数として扱えます。各1回の最悪時間が必ず定数という意味ではありません。
@@ -139,6 +149,8 @@ print(len(groups))
 |二部グラフの最大割当|最大マッチング。連結性だけでは足りない|
 
 基本例と違いは[BFS実践の成分数](dfs-bfs-patterns.md#components)・[マッチングの反例](bipartite-matching.md)も参照してください。
+
+<a id="reverse-dsu"></a>
 
 ## 辺の削除：逆順で「追加」に変える
 
@@ -160,9 +172,17 @@ print(len(groups))
 
 関連問題はユーザー指定の **ABC120 D — Decayed Bridges、ABC229 E — Graph Destruction、ABC264 E — Blackout 2** です。
 
+<a id="practice-abc120-d"></a>
+
 - ABC120 D：切断された頂点対の数を扱う。サイズa,bの異なる成分を結ぶと、つながっていなかった対がa×bだけ減る。同じ成分なら変わらない。
+<a id="practice-abc229-e"></a>
+
 - ABC229 E：頂点を逆順に有効化する。有効頂点だけの成分数を別に管理し、既に有効な隣接先と結ぶ。全N頂点のgroup_countをそのまま使うと、まだ無効な頂点も数えてしまう。
+<a id="practice-abc264-e"></a>
+
 - ABC264 E：削除辺を逆順に戻す。発電所全てを仮想頂点へ結べば、仮想頂点の成分サイズから発電所と仮想頂点の個数を引いて、電気の通る都市数を得られる。
+
+<a id="rollback"></a>
 
 ## 追加と削除が混在する：Rollback Union-Findの概要
 

@@ -1,5 +1,9 @@
 # 計算量
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [解法一覧](../catalog/methods.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
+<a id="lesson-start"></a>
+
 ## 図でつかむ：同じ区間和を足し直さず、前計算を再利用する
 
 区間和の問い合わせがQ回あるときの比較です。
@@ -37,6 +41,8 @@ flowchart TD
 ## 累積和：静的な区間和
 
 `s[0]=0`、`s[i+1]=s[i]+a[i]` とすると半開区間`[l,r)`の和は`s[r]-s[l]`。重複して計算していた部分を前処理でまとめます。Q個の問い合わせを毎回足す`O(NQ)`から`O(N+Q)`へ改善します。
+
+<a id="demo-09-complexity-prefix"></a>
 
 ### 累積和の区間問い合わせ
 
@@ -77,6 +83,8 @@ for _ in range(q):
 
 非負整数列に対して、和がK以下の連続区間の最大長を求めます。右端を伸ばし、和がKを超えたら左端を進めます。非負なので左端を進めると和は増えません。各端点は最大N回だけ移動します。
 
+<a id="demo-09-complexity-window"></a>
+
 ### 非負数列の最長区間
 
 入力はNと`K ≥ 0`、N個の非負整数。時間`O(N)`、空間`O(N)`（配列を除く補助空間`O(1)`）。
@@ -109,6 +117,8 @@ print(answer)
 3
 ```
 
+<a id="lesson-example"></a>
+
 ## 注意点とPythonでの見積もり
 
 - 負数があると上のしゃくとり法の単調性は崩れます。例えば `[5,-4]` では最初の5を捨てると合計1の長さ2を見逃します。
@@ -123,7 +133,11 @@ print(answer)
 
 ## 練習問題
 
+<a id="practice-abc085-c"></a>
+
 - [abc085_c：三重ループを二重に減らす](https://atcoder.jp/contests/abc085/tasks/abc085_c)
+<a id="practice-abc130-d"></a>
+
 - [abc130_d：正整数列の区間を効率よく数える](https://atcoder.jp/contests/abc130/tasks/abc130_d)
 
 [目次へ](README.md)

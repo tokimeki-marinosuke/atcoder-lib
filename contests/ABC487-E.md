@@ -1,6 +1,10 @@
 # ABC487 E — D//v//sible：9の列を桁数と余りの周期に変換
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [過去問](../catalog/problems.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [公式問題](https://atcoder.jp/contests/abc487/tasks/abc487_e)・[公式解説](https://atcoder.jp/contests/abc487/editorial/29983)
+
+<a id="lesson-start"></a>
 
 ## 図でつかむ
 
@@ -52,6 +56,8 @@ else:
 `n` 桁以下の候補は `n // p` 個、そのうち両方で割り切れるものは `n // L` 個です。包除の考え方で差 `count(n) = n // p - n // L` を取ります。桁数を増やしても個数は減らないため、`count(n) >= K` を満たす最小の `n` を二分探索できます。`L/p >= 2` なので、`p` の倍数のうち除かれるのは最大半分です。`right = 2*p*K` なら少なくとも `K` 個残り、`left = 0` には一つもありません。
 
 最後は `(pow(10, n, 998244353) - 1) % 998244353` です。3引数の `pow` は繰り返し二乗法で、途中の値を法で縮めながら累乗します。減算後にも剰余を取って値を `0` 以上に戻します。[数学の基礎](../learning-notes/07_math.md)・[二分探索](../learning-notes/02_binary_search.md)
+
+<a id="lesson-example"></a>
 
 ## 実装と検証
 

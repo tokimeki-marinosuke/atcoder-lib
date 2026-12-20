@@ -1,8 +1,12 @@
 # ABC213 C — Reorder Cards：空行を消す代わりに順位へ変える
 
+[基本から](#lesson-start) · [例題](#lesson-example) · [計算量](#lesson-cost) · [失敗例](#lesson-trap) · [過去問](../catalog/problems.md) · [Python](../catalog/python.md) · [困りごと索引](../problem-solving-index.md)
+
 [問題ページ：ABC213 C — Reorder Cards](https://atcoder.jp/contests/abc213/tasks/abc213_c)
 
 題名・URL・学習時のつまずきはユーザー共有の指示書に基づきます。公式本文への接続は環境の制限で拒否されたため、未確認の数値制約や公式サンプルは記載しません。以下の入力例は教材用の自作例です。
+
+<a id="lesson-start"></a>
 
 ## 概要・使いどころ・判断
 
@@ -28,6 +32,8 @@ flowchart TD
 |enumerate(X)|0始まりの順位iを付ける|
 |辞書Xrank|元の行xから順位iを引けるようにする|
 |zip(A,B)|カードの入力順で行・列を対応させる|
+
+<a id="lesson-example"></a>
 
 ## 最小限のPython実装
 
@@ -72,6 +78,8 @@ for a, b in zip(A, B):
 3 2
 ```
 
+<a id="lesson-trap"></a>
+
 ## 処理過程・反例
 
 Xrankは `{100:0,1000:1,1000000000:2}`、Yrankは `{1:0,500:1}`。最初のカード(100,500)は内部(0,1)、出力(1,2)になります。
@@ -85,6 +93,8 @@ Xrankは `{100:0,1000:1,1000000000:2}`、Yrankは `{1:0,500:1}`。最初のカ�
 大小・同値・順序は保存されますが、距離は保存されません。元の行100と1000の差は900でも、出力の行1と2の差は1です。長さや面積を計算する問題では、元座標X,Yを残して差を使います。
 
 HやWが大きくても、異なる使用行・列はそれぞれ最大N個なので、圧縮後の添字はN以下へ収まります。基本と復元・頻度表は[座標圧縮の既存教材](../techniques/coordinate-compression.md)を参照してください。
+
+<a id="lesson-cost"></a>
 
 ## 計算量・応用
 

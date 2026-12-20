@@ -1,0 +1,55 @@
+path	links	anchors	headings
+README.md	72		17
+problem-solving-index.md	85	operation-and-comparison,counting-and-duplicates,ranges-and-updates,search-and-choice,graphs-and-states,complexity-and-correctness	8
+algorithms/bipartite-matching.md	4	basic-matching,hopcroft-karp	11
+algorithms/common-techniques.md	42		7
+algorithms/complexity.md	6		6
+algorithms/dfs-bfs-advanced.md	6	tree,cycle,backtracking,bipartite	9
+algorithms/dfs-bfs-modeling.md	9		11
+algorithms/dfs-bfs-patterns.md	5	reachability,components,grid,path,multi-source	12
+algorithms/dfs-bfs-states.md	3	key-state,zero-one,direction-state	7
+algorithms/dfs-bfs-transformations.md	15		12
+algorithms/dynamic-programming.md	8		5
+algorithms/graph-patterns.md	7		8
+algorithms/segment-tree.md	4		5
+algorithms/sorting.md	6		5
+algorithms/string-patterns.md	3		8
+algorithms/tree-and-doubling.md	5		8
+algorithms/union-find.md	7		10
+techniques/coordinate-compression.md	8		6
+techniques/count-distinct-left-moves.md	6		15
+techniques/hash-maps-and-sets.md	6		8
+techniques/interval-merging.md	6		5
+techniques/partial-updates.md	5		7
+techniques/prefix-sums-and-imos.md	9		9
+techniques/sliding-window-and-counting.md	4		7
+techniques/subsequence-counting.md	5		8
+techniques/tie-breaking.md	4		6
+techniques/top-two-values.md	6		6
+learning-notes/01_sorting.md	7		10
+learning-notes/02_binary_search.md	9		10
+learning-notes/03_dp.md	12		16
+learning-notes/04_greedy.md	6		7
+learning-notes/05_graph.md	9		16
+learning-notes/06_data_structures.md	9		10
+learning-notes/07_math.md	5		8
+learning-notes/08_bit.md	5		8
+learning-notes/09_complexity.md	8		10
+learning-notes/brown-to-green.md	31		7
+learning-notes/graph-search-roadmap.md	12		5
+learning-notes/README.md	13		4
+contests/ABC213-C.md	5		9
+contests/ABC231-C.md	6		10
+contests/ABC240-C.md	7		12
+contests/ABC284-C.md	7		6
+contests/ABC304-C.md	7		10
+contests/ABC483-C.md	8		18
+contests/ABC487-B.md	9	loop-invariant,stress-test	5
+contests/ABC487-C.md	7	parity	5
+contests/ABC487-E.md	8	remainder-period,kth-value	6
+contests/C-Move-One-Card.md	2		15
+contests/paiza-B178.md	4		13
+contests/paiza-B185.md	4		13
+contests/paiza-S082.md	6		11
+contests/predictions/2026-christmas/C.md	3		18
+contests/predictions/2026-christmas/D.md	4		20
