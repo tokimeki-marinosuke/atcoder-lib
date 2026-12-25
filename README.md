@@ -132,6 +132,8 @@ AtCoderで学んだアルゴリズムや、解けなかった問題から得た�
 |[累積和・いもす法](techniques/prefix-sums-and-imos.md)|2次元累積和・区間加算の一括処理|O(N+Q)|
 |[しゃくとり・区間集計](techniques/sliding-window-and-counting.md)|重複禁止の窓・累積和と頻度辞書|平均 O(N)|
 |[連想配列・集合](techniques/hash-maps-and-sets.md)|dict・Counter・defaultdict・set、出現位置と二分探索|参照 平均 O(1)|
+|[数列の並べ替え・最小交換回数](techniques/swap-sorting.md)|交換操作を出力する4本のテンプレート|順列 O(N)・ソート込み 平均 O(N log N)|
+|[値から添字を逆引き](techniques/inverse-positions.md)|辞書・リストで現在位置を持ち、交換時に更新|参照 平均 O(1)|
 |[座標圧縮](techniques/coordinate-compression.md)|順位への変換・元の値への復元・使い分け|O(N log N)|
 |[区間マージ](techniques/interval-merging.md)|和集合・被覆長・いもすや貪欲との違い|O(N log N)|
 |[1要素を左へ移動した結果の種類数](techniques/count-distinct-left-moves.md)|数え上げ・頻度管理・連続同値の代表化・正規化による重複除去|O(N)|
@@ -241,6 +243,7 @@ CLIから提出できない場合は、ブラウザーで対象問題の提出�
 |[ABC487 E　D//v//sible](contests/ABC487-E.md)|O(A+B+log(pK))|A の倍数で B の倍数でない K 番目の桁数|[ABC487　振り返り](catalog/reviews.md#abc487-review)|
 |[ABC484 C　Move One Card](contests/C-Move-One-Card.md)|O(N)|AをBにできるか|[ABC484　振り返り](catalog/reviews.md#abc484-review)|
 |[ABC483 C　Second Choice Election](contests/ABC483-C.md)|O(N+M)|候補ごとの当選者|[ABC483　振り返り](catalog/reviews.md#abc483-review)|
+|[ABC350 C　Sort](contests/ABC350-C.md)|逆引き辞書＋ソート 平均 O(N log N) → 逆引きリスト O(N) → 巡回置換 O(N)|昇順にする交換操作を出力|[ABC350　振り返り](catalog/reviews.md#abc350-review)|
 |[ABC304 C　Virus](contests/ABC304-C.md)|O(N²)|最後に感染した人の判定|[ABC304　振り返り](catalog/reviews.md#abc304-review)|
 |[ABC284 C　Count Connected Components](contests/ABC284-C.md)|DFS/BFS O(N+M) → Union-Find O(N+M α(N))|連結成分の数|[ABC284　振り返り](catalog/reviews.md#abc284-review)|
 |[ABC240 C　Jumping Takahashi](contests/ABC240-C.md)|二択の列挙 O(2^N) → 集合で到達位置だけ保持 平均 O(Σ 到達数) → 到達可能性DP O(NX)|ちょうどXに着けるか|[ABC240　振り返り](catalog/reviews.md#abc240-review)|

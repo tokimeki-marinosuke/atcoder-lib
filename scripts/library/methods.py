@@ -29,6 +29,8 @@ course|茶色から緑色へ|累積 O(N)・圧縮 O(N log N)|辞書・圧縮・�
 total|二重ループの総和|O(N+M)|票のグループの長さを合計|a/complexity|計算回数|abc483-c
 estimates|計算量の見積もり|区間和 O(N+Q)・窓 O(N)|制約とコピーの負担|n/09_complexity||cost
 sort|ソート|O(N log N)|複数条件の順位をタプルで表す|a/sorting|順位 安定|py-sorted
+swap-sorting|数列の並べ替え・最小交換回数|順列 O(N)・ソート込み 平均 O(N log N)|交換操作を出力し、任意の目標配列へ最小回数で変換|t/swap-sorting|ソート 並べ替え 交換 swap 最小交換 交換回数 順列 穴あき順列 逆引き 逆引き辞書 添字 index 位置管理 値から位置 辞書 dict サイクル 巡回置換 cycle decomposition ABC350 ABC350-C Sort|abc350-c inverse-positions py-swap
+inverse-positions|逆引き辞書・リストと位置管理|構築 平均 O(N)・参照 平均 O(1)|値から添字を引き、交換と一緒に位置を更新する|t/inverse-positions|逆引き 逆引き辞書 逆引きリスト 添字 index 位置管理 値から位置 辞書 dict swap 重複|swap-sorting py-swap py-enumerate
 merge-sort|マージソート|O(N log N)|半分ずつ整列し併合|n/01_sorting#merge-sort||sort
 binary|二分探索|各 O(log N)|昇順配列の境界4パターン|n/02_binary_search|bisect|py-bisect-right
 dp|動的計画法・フィボナッチ|O(N)|隣り合う2項から次を作る|a/dynamic-programming|DP|dp-jump

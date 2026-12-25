@@ -37,6 +37,8 @@ N は要素・人数、Q は質問数、K は種類・選択数、X は目標値
 |[二重ループの総和](../algorithms/complexity.md)|O(N+M)|票のグループの長さを合計|[ABC483 C　Second Choice Election](../contests/ABC483-C.md)（O(N+M)・候補ごとの当選者）|
 |[計算量の見積もり](../learning-notes/09_complexity.md)|区間和 O(N+Q)・窓 O(N)|制約とコピーの負担|[制約と計算量の一覧](../learning-notes/cost.md)（走査 O(NQ)・準備後 O(Q log N)・20万の積と前処理、空間を比較）|
 |[ソート](../algorithms/sorting.md)|O(N log N)|複数条件の順位をタプルで表す|[`sorted(a, key=...)`](../python/bisect.md#py-sorted)（最悪 O(N log N)・元の番号を残し複数条件で安定ソート）|
+|[数列の並べ替え・最小交換回数](../techniques/swap-sorting.md)|順列 O(N)・ソート込み 平均 O(N log N)|交換操作を出力し、任意の目標配列へ最小回数で変換|[ABC350 C　Sort](../contests/ABC350-C.md)（逆引き辞書＋ソート 平均 O(N log N) → 逆引きリスト O(N) → 巡回置換 O(N)・昇順にする交換操作を出力）|
+|[逆引き辞書・リストと位置管理](../techniques/inverse-positions.md)|構築 平均 O(N)・参照 平均 O(1)|値から添字を引き、交換と一緒に位置を更新する|[数列の並べ替え・最小交換回数](../techniques/swap-sorting.md)（順列 O(N)・ソート込み 平均 O(N log N)・交換操作を出力し、任意の目標配列へ最小回数で変換）|
 |[マージソート](../learning-notes/01_sorting.md#merge-sort)|O(N log N)|半分ずつ整列し併合|[ソート](../algorithms/sorting.md)（O(N log N)・複数条件の順位をタプルで表す）|
 |[二分探索](../learning-notes/02_binary_search.md)|各 O(log N)|昇順配列の境界4パターン|[`bisect_right(a, x)`](../python/bisect.md#py-bisect-right)（O(log N)・同じ値を通過して x 以下の個数を得る）|
 |[動的計画法・フィボナッチ](../algorithms/dynamic-programming.md)|O(N)|隣り合う2項から次を作る|[二択から作るDP](../learning-notes/dp-practice.md#jump)（O(NX)・ジャンプでちょうどX。次の配列へ更新する）|

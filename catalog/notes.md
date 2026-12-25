@@ -192,6 +192,21 @@ N は要素・人数、Q は質問数、K は種類・選択数、X は目標値
 
 [上位2要素](../techniques/top-two-values.md)（O(N)・最大を除くときの次点を持つ） · [差分更新と復元](../techniques/partial-updates.md)（O(N+M)（選挙）・票の変更先だけを比較する） · [同点処理](../techniques/tie-breaking.md)（数値2項の比較 O(1)・同票なら小さい番号を優先）
 
+<a id="note-abc350-c"></a>
+
+## ABC350 C　Sort
+
+[AtCoderの問題](https://atcoder.jp/contests/abc350/tasks/abc350_c) · [教材を開く](../contests/ABC350-C.md) · [ABC350　振り返り](reviews.md#abc350-review)
+
+**1〜Nの順列で任意の2位置を交換**　昇順にする交換操作を出力。
+
+- 最初の一手　現在の値を目的地に送る。
+- 確認すること　値の現在位置と目的地を区別し、各ペアを i < j で出す。
+- 時間　逆引き辞書＋ソート 平均 O(N log N) → 逆引きリスト O(N) → 巡回置換 O(N)。
+- 空間　記録を除き O(1)／O(N)
+
+[数列の並べ替え・最小交換回数](../techniques/swap-sorting.md)（順列 O(N)・ソート込み 平均 O(N log N)・交換操作を出力し、任意の目標配列へ最小回数で変換） · [逆引き辞書・リストと位置管理](../techniques/inverse-positions.md)（構築 平均 O(N)・参照 平均 O(1)・値から添字を引き、交換と一緒に位置を更新する） · [`a[i], a[j] = a[j], a[i]`](../python/lists.md#py-swap)（O(1)・リストの2要素を交換する）
+
 <a id="note-abc304-c"></a>
 
 ## ABC304 C　Virus

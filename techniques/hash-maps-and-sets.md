@@ -121,6 +121,8 @@ for _ in range(q):
 0
 ```
 
+[値から現在の添字を逆引きする](inverse-positions.md)
+
 ## 近い技術と組み合わせ
 
 [累積和＋辞書](sliding-window-and-counting.md)は「和がKの区間」を数える方法です。和がKの2要素の組数も、左からxを読み「既に出たK-xの個数」を加えた後にxを登録すれば、同じ要素の二重使用を防げます。所属判定だけならset、現在の窓内の回数が必要なら[しゃくとり＋頻度表](sliding-window-and-counting.md)を選びます。

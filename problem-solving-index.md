@@ -81,7 +81,8 @@ N は要素・人、Q は質問、M は辺・票・もう一方の列の長さ�
 
 |困りごと・問題文の言葉|最初に試すこと → 考え方の名前|読む資料|時間の目安|
 |---|---|---|---|
-|毎回、配列の中を探している|存在だけか、個数や位置も必要かを分ける → set・dict・逆引き|[連想配列・集合](techniques/hash-maps-and-sets.md)|所属 平均 O(1)|
+|毎回、配列の中を探している|存在だけか、個数や位置も必要かを分ける → set・dict・逆引き|[連想配列・集合](techniques/hash-maps-and-sets.md)・[値から現在の添字を逆引き](techniques/inverse-positions.md#current-positions)|所属・辞書参照 平均 O(1)|
+|数列を並べ替えたい・別の配列にしたい。交換操作や最小回数も必要|任意の2位置を交換できるか、値に重複がないか確認する → 逆引き・巡回置換|[交換テンプレートと選択表](techniques/swap-sorting.md)・[ABC350 C](contests/ABC350-C.md)|順列 O(N)・ソート込み 平均 O(N log N)|
 |ある値以上・以下、予算内で何個までか知りたい|順序や判定が単調かを確認する → ソート・二分探索・累積和との組み合わせ|[ソート](algorithms/sorting.md)・[二分探索](learning-notes/02_binary_search.md)・[ABC231 Cの個数取得](contests/ABC231-C.md)・[ABC487 Eの個数からK番目を探す二分探索](contests/ABC487-E.md#kth-value)|整列後 各 O(log N)|
 |移動距離に上限があり、通過した家の得点を最大にしたい|最初に訪れる端を固定し、残り距離と原点から訪問範囲を求める → 二分探索・累積和|[自作予想D — Santa Claus and Snow](contests/predictions/2026-christmas/D.md)|O(N log N)|
 |1位を除外した後の最大値を毎回探している|元の1位と2位を保持する → 上位2要素|[最大値と2番目の最大値](techniques/top-two-values.md)|準備 O(N)・各 O(1)|

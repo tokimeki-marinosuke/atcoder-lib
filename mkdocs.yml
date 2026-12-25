@@ -111,6 +111,8 @@ nav:
       - 累積和・いもす法: techniques/prefix-sums-and-imos.md
       - しゃくとり・区間集計: techniques/sliding-window-and-counting.md
       - 連想配列・集合: techniques/hash-maps-and-sets.md
+      - 並べ替え・最小交換: techniques/swap-sorting.md
+      - 値から添字を逆引き: techniques/inverse-positions.md
       - 座標圧縮: techniques/coordinate-compression.md
       - 区間マージ: techniques/interval-merging.md
       - 1要素を左へ移動した結果の種類数: techniques/count-distinct-left-moves.md
@@ -129,6 +131,7 @@ nav:
           - ABC487 C・偶奇とBFS: contests/ABC487-C.md
           - ABC487 E・余りの周期: contests/ABC487-E.md
           - ABC483 C・票の差分更新: contests/ABC483-C.md
+          - ABC350 C・最小交換: contests/ABC350-C.md
           - ABC304 C・感染の伝播: contests/ABC304-C.md
           - ABC284 C・連結成分: contests/ABC284-C.md
           - ABC240 C・ジャンプDP: contests/ABC240-C.md

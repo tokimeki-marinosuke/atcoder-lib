@@ -25,6 +25,7 @@ Python 3.11。N は要素数、K はキー数、L は文字数。各行から動
 
 |操作|時間|主な内容|検索語|
 |---|---|---|---|
+|[`a[i], a[j] = a[j], a[i]`](../python/lists.md#py-swap)|O(1)|リストの2要素を交換する|交換・入れ替え・swap・添字|
 |[`list(a) と内包表記`](../python/lists.md#py-list)|O(N)|初期化して条件に合う値を集める|初期化・配列・リスト・内包表記|
 |[`二次元リスト`](../python/lists.md#py-matrix)|O(HW)|行ごとに別の配列を作る|二次元・参照共有・初期化|
 |[`list.copy()`](../python/lists.md#py-copy)|浅い O(N)・行ごと O(HW)|浅いコピーと行のコピーを分ける|浅いコピー|
