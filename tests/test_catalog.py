@@ -1,5 +1,6 @@
 """標準ライブラリだけで目録の再現性と、掲載した教材のコードを検査する。"""
 from bisect import bisect_left, bisect_right
+from collections import deque
 from contextlib import redirect_stdout
 from dataclasses import replace
 import io
@@ -52,6 +53,70 @@ class CatalogTests(unittest.TestCase):
             if item["review"]:
                 self.assertEqual(by_id[item["review"]]["kind"], "振り返り")
         self.assertFalse(any(name.startswith("solutions/") for name in docs))
+        swap = by_id["swap-sorting"]
+        keywords = ("ソート 並べ替え 交換 swap 最小交換 交換回数 順列 穴あき順列 逆引き "
+                    "逆引き辞書 添字 index 位置管理 値から位置 辞書 dict サイクル "
+                    "巡回置換 cycle decomposition ABC350 ABC350-C Sort")
+        self.assertTrue(set(keywords.split()) <= set(swap["aliases"]))
+        self.assertEqual(swap["url"], "techniques/swap-sorting/")
+        self.assertIn("swap-sorting", by_id["abc350-c"]["related"])
+        self.assertIn("inverse-positions", by_id["py-swap"]["related"])
+
+    def test_swap_sorting_templates(self):
+        sources = snippets("techniques/swap-sorting.md")
+        a, b, c, d = (compile(code, "swap-sorting.md", "exec") for code in sources)
+        source_a = sources[0]
+        descending = source_a.replace("target = sorted(a)", "target = sorted(a, reverse=True)")
+        custom = source_a.replace("target = sorted(a)", "target = list(map(int, input().split()))")
+
+        def replay(code, start, target, expected, *, read_target=None):
+            data = f"{len(start)}\n" + " ".join(map(str, start)) + "\n"
+            if read_target is not None:
+                data += " ".join(map(str, read_target)) + "\n"
+            result, _ = execute(code, data)
+            count, *lines = result.splitlines()
+            self.assertEqual((int(count), len(lines)), (expected, expected))
+            current = list(start)
+            for line in lines:
+                i, j = map(int, line.split())
+                self.assertTrue(1 <= i < j <= len(current))
+                current[i - 1], current[j - 1] = current[j - 1], current[i - 1]
+            self.assertEqual(tuple(current), tuple(target))
+
+        for n in range(1, 7):
+            identity = tuple(range(1, n + 1))
+            distances = {identity: 0}
+            queue = deque([identity])
+            pairs = tuple(itertools.combinations(range(n), 2))
+            while queue:
+                state = queue.popleft()
+                for i, j in pairs:
+                    candidate = list(state)
+                    candidate[i], candidate[j] = candidate[j], candidate[i]
+                    key = tuple(candidate)
+                    if key not in distances:
+                        distances[key] = distances[state] + 1
+                        queue.append(key)
+
+            target = tuple(10**18 - 100 * i for i in identity)
+            for state, distance in distances.items():
+                for code in (a, b, c):
+                    replay(code, state, identity, distance)
+                values = [target[rank - 1] for rank in state]
+                replay(d, values, target, distance, read_target=target)
+
+        for values in ([100, 5, 30], [-5, 10, -100], [10**18, 1, 5]):
+            ascending = sorted(values)
+            replay(a, values, ascending, 2)
+        replay(descending, [5, 30, 100], [100, 30, 5], 1)
+        replay(custom, [30, 10, 20], [20, 30, 10], 2, read_target=[20, 30, 10])
+        for sample, expected in (([3, 4, 1, 2, 5], 2), ([1, 2, 3, 4], 0), ([3, 1, 2], 2)):
+            replay(c, sample, sorted(sample), expected)
+
+        # The duplicate examples violate the distinct-values precondition.
+        for values in ([2, 3, 1, 1], [2, 1, 1]):
+            positions = {value: i for i, value in enumerate(values)}
+            self.assertLess(len(positions), len(values))
 
     def test_bad_entries(self):
         valid = catalog.PROBLEMS[0]

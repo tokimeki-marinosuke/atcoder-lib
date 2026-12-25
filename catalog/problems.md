@@ -12,7 +12,7 @@ N は要素・人数、Q は質問数、K は種類・選択数、X は目標値
 
 <a id="atcoder"></a>
 
-## AtCoder（53件）
+## AtCoder（54件）
 
 [ABC489](#contest-abc489) · [ABC488](#contest-abc488) · [ABC487](#contest-abc487) · [ABC484](#contest-abc484) · [ABC147](#contest-abc147) · [ABC088](#contest-abc088) · [ABC085](#contest-abc085) · [PRACTICE2](#contest-practice2)
 
@@ -39,6 +39,7 @@ N は要素・人数、Q は質問数、K は種類・選択数、X は目標値
 |[ABC484 C　Move One Card](../contests/C-Move-One-Card.md)|O(N)|カードを1枚抜いて挿す。AをBにできるか ／ カード・移動・fir・fin|不一致区間|[ABC484　振り返り](reviews.md#abc484-review)|
 |[ABC484 D　Move One Card Left](../techniques/count-distinct-left-moves.md)|全配列生成 O(N³) → 代表選択・頻度 O(N)|カード1枚を元か左に挿す。異なる結果の列の数 ／ 左移動・代表・正規化|代表選択・頻度|[一手・注意点](notes.md#note-abc484-d)|
 |[ABC483 C　Second Choice Election](../contests/ABC483-C.md)|O(N+M)|1人が選挙を辞退。候補ごとの当選者 ／ 辞退・投票・選挙|差分更新・上位2人|[ABC483　振り返り](reviews.md#abc483-review)|
+|[ABC350 C　Sort](../contests/ABC350-C.md)|逆引き辞書＋ソート 平均 O(N log N) → 逆引きリスト O(N) → 巡回置換 O(N)|1〜Nの順列で任意の2位置を交換。昇順にする交換操作を出力 ／ 350C・ソート・並べ替え・swap・最小交換・交換回数・順列・サイクル|巡回置換|[ABC350　振り返り](reviews.md#abc350-review)|
 |[ABC304 C　Virus](../contests/ABC304-C.md)|O(N²)|人から人へ距離以内で感染。最後に感染した人の判定 ／ 感染・ウイルス|BFS|[ABC304　振り返り](reviews.md#abc304-review)|
 |[ABC284 C　Count Connected Components](../contests/ABC284-C.md)|DFS/BFS O(N+M) → Union-Find O(N+M α(N))|無向グラフに孤立点もある。連結成分の数 ／ 孤立・連結成分|Union-Find|[ABC284　振り返り](reviews.md#abc284-review)|
 |[ABC264 E　Blackout 2](notes.md#abc264-e)|O(V+(E+Q) α(V))|送電線の切断。給電中の都市数|逆順Union-Find|[一手・注意点](notes.md#abc264-e)|

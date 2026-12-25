@@ -64,6 +64,11 @@ op("break", "break / continue", "飛ばすかループを抜けるか",
    "制御1回 O(1)", "O(1)", "while の更新を continue で飛ばすと無限ループ", "abc487-b", "continue 終了条件")
 
 group = "lists"
+op("swap", "a[i], a[j] = a[j], a[i]", "リストの2要素を交換する",
+   "a = [30, 10, 20]\na[0], a[1] = a[1], a[0]\nprint(a)", "[10, 30, 20]",
+   "リストと有効な2つの添字", "代入文なので戻り値なし", "元のリストの2位置が入れ替わる",
+   "O(1)", "O(1)", "値から添字を引く辞書も使っている場合は、移動する2値の位置も更新する",
+   "inverse-positions swap-sorting abc350-c", "交換 入れ替え swap 添字")
 op("list", "list(a) と内包表記", "初期化して条件に合う値を集める",
    "a = [0] * 3\nprint(a, [i*i for i in range(5) if i % 2 == 0])", "[0, 0, 0] [0, 4, 16]",
    "list は任意の iterable。省略で空。繰り返し数は整数", "新しい list", "元の列は不変",
